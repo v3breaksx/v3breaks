@@ -1,0 +1,32 @@
+v3 breaks contact-form fix
+
+The screenshot "Security check could not complete" happens BEFORE Resend is
+called. It is a Cloudflare Turnstile client-side failure.
+
+MOST IMPORTANT CLOUDFLARE CHECK:
+Cloudflare Dashboard -> Turnstile -> your v3 breaks contact widget -> Settings
+-> Hostname Management
+
+Make sure this hostname is allowed:
+  v3breaks.com
+
+You can keep this while testing too:
+  v3breaks.pages.dev
+
+Cloudflare error 110200 means "Domain not authorized". Moving from pages.dev
+to v3breaks.com commonly causes this until the new hostname is added.
+
+Also confirm that:
+- the Turnstile Site Key in site-config.js belongs to THIS widget
+- TURNSTILE_SECRET_KEY in Pages Variables/Secrets is the Secret Key from the
+  SAME widget
+
+This code update also:
+- prepares Turnstile before the user presses Send
+- automatically retries transient Turnstile failures
+- handles expired/timeout challenges more gracefully
+- logs the exact Turnstile error code in the browser console
+- keeps mandatory server-side validation before any email is sent
+
+Adding a hostname in Turnstile settings does NOT normally require a website
+redeploy. If you change TURNSTILE_SECRET_KEY in Pages, redeploy afterward.

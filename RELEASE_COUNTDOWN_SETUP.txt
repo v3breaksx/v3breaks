@@ -1,0 +1,22 @@
+v3 breaks — wish. release countdown
+
+Already configured:
+- Title: wish.
+- Release date: August 28, 2026 at midnight in each visitor's local timezone
+- Before release: top strip shows live countdown + PRE-SAVE
+- After release: strip switches to OUT NOW automatically
+- After release: wish. becomes row 01 in the Listen list automatically
+
+IMPORTANT — VERIFY YOUR HYPERFOLLOW URL
+The site currently uses the normal DistroKid title slug:
+https://distrokid.com/hyperfollow/v3breaks/wish
+
+I could not verify the unpublished HyperFollow page through public search.
+Open site-config.js and check releaseCampaign.preSaveUrl against the exact link
+DistroKid gave you. If it is different, replace that ONE line.
+
+OPTIONAL AFTER RELEASE
+When Spotify gives you the direct track URL, paste it into:
+releaseCampaign.liveUrl
+
+If liveUrl stays empty, the new-single row uses HyperFollow instead.

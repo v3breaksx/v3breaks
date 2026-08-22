@@ -1,0 +1,256 @@
+/* v3 breaks — release countdown / out-now strip */
+.release-countdown {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--paper);
+  border-bottom: 1px solid rgba(242, 239, 231, .18);
+}
+
+.release-countdown::before {
+  content: "";
+  position: absolute;
+  inset: -80% -10%;
+  pointer-events: none;
+  background: radial-gradient(circle at 72% 50%, rgba(45, 53, 255, .32), rgba(45, 53, 255, 0) 34%);
+  opacity: .72;
+  transform: translate3d(0, 0, 0);
+}
+
+.release-countdown-inner {
+  position: relative;
+  width: min(100% - (var(--pad) * 2), var(--max));
+  min-height: 142px;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(250px, .72fr) minmax(430px, 1fr) minmax(170px, auto);
+  gap: clamp(30px, 5vw, 80px);
+  align-items: center;
+  padding: 22px 0;
+}
+
+.release-countdown-copy {
+  min-width: 0;
+}
+
+.release-countdown-kicker {
+  display: flex;
+  gap: 8px;
+  margin: 0 0 8px;
+  color: #aaa69e;
+  font-size: 9px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.release-countdown-kicker span:first-child {
+  color: #9297ff;
+}
+
+.release-countdown-title {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(42px, 4.5vw, 72px);
+  font-style: italic;
+  font-weight: 400;
+  line-height: .8;
+  letter-spacing: -.065em;
+}
+
+.release-countdown-clock {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-left: 1px solid rgba(242, 239, 231, .18);
+  border-right: 1px solid rgba(242, 239, 231, .18);
+}
+
+.release-countdown-clock > span {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+  padding: 8px clamp(14px, 2vw, 28px);
+  border-right: 1px solid rgba(242, 239, 231, .12);
+}
+
+.release-countdown-clock > span:last-child {
+  border-right: 0;
+}
+
+.release-countdown-clock strong {
+  font-size: clamp(28px, 3vw, 48px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -.055em;
+  font-variant-numeric: tabular-nums;
+}
+
+.release-countdown-clock small {
+  color: #8c8983;
+  font-size: 8px;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+
+.release-countdown-cta {
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 0 13px 0 17px;
+  border: 1px solid var(--blue);
+  background: var(--blue);
+  color: #fff;
+  text-decoration: none;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  transition: background 170ms ease, border-color 170ms ease, transform 170ms ease;
+}
+
+.release-countdown-cta span:last-child {
+  font-size: 17px;
+  transition: transform 180ms cubic-bezier(.2,.75,.25,1);
+}
+
+.release-countdown-cta:hover,
+.release-countdown-cta:focus-visible {
+  background: #5960ff;
+  border-color: #777cff;
+  transform: translateY(-1px);
+}
+
+.release-countdown-cta:hover span:last-child,
+.release-countdown-cta:focus-visible span:last-child {
+  transform: translate3d(3px, -3px, 0);
+}
+
+.release-countdown-cta[aria-disabled="true"] {
+  pointer-events: none;
+  opacity: .45;
+}
+
+.release-countdown.is-live .release-countdown-inner {
+  grid-template-columns: 1fr auto;
+}
+
+.release-countdown.is-live .release-countdown-copy {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: clamp(24px, 4vw, 70px);
+  align-items: end;
+}
+
+.release-countdown.is-live .release-countdown-kicker {
+  align-self: center;
+  margin: 0;
+}
+
+.release-countdown.is-live .release-countdown-title {
+  color: #fff;
+  font-size: clamp(48px, 5.3vw, 84px);
+}
+
+.release-countdown.is-live .release-countdown-cta {
+  min-width: 190px;
+}
+
+/* After release, row 01 becomes the single itself. */
+.platform-link-release {
+  position: relative;
+  background: var(--ink);
+  color: var(--paper);
+  border-bottom-color: var(--ink);
+}
+
+.platform-link-release .platform-index,
+.platform-link-release .platform-meta {
+  color: #a7a39b;
+}
+
+.platform-link-release .platform-meta {
+  color: #9297ff;
+}
+
+.platform-link-release:hover,
+.platform-link-release:focus-visible {
+  color: #fff;
+  border-bottom-color: var(--blue);
+  background: linear-gradient(90deg, var(--ink), #15162b);
+}
+
+@media (max-width: 900px) {
+  .release-countdown-inner {
+    grid-template-columns: 1fr auto;
+    gap: 24px 36px;
+    padding: 24px 0;
+  }
+
+  .release-countdown-clock {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    border-top: 1px solid rgba(242, 239, 231, .18);
+    border-bottom: 1px solid rgba(242, 239, 231, .18);
+    border-left: 0;
+    border-right: 0;
+  }
+
+  .release-countdown.is-live .release-countdown-inner {
+    grid-template-columns: 1fr auto;
+  }
+
+  .release-countdown.is-live .release-countdown-copy {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 620px) {
+  .release-countdown-inner,
+  .release-countdown.is-live .release-countdown-inner {
+    min-height: 0;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 24px 0 26px;
+  }
+
+  .release-countdown-copy,
+  .release-countdown.is-live .release-countdown-copy {
+    display: block;
+  }
+
+  .release-countdown-title,
+  .release-countdown.is-live .release-countdown-title {
+    font-size: clamp(48px, 17vw, 72px);
+  }
+
+  .release-countdown-clock {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .release-countdown-clock > span {
+    padding: 12px 8px;
+  }
+
+  .release-countdown-clock strong {
+    font-size: clamp(27px, 9vw, 38px);
+  }
+
+  .release-countdown-cta,
+  .release-countdown.is-live .release-countdown-cta {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .release-countdown::before,
+  .release-countdown-cta,
+  .release-countdown-cta span:last-child {
+    transition: none !important;
+  }
+}

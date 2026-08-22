@@ -14,6 +14,24 @@ window.v3Config = {
     tagline: "Fast breaks, fractured atmosphere, late-night emotion.",
   },
 
+  // Upcoming release campaign. The date has no timezone on purpose: the
+  // countdown targets midnight Aug 28 in each visitor's local timezone, which
+  // matches the usual territory-by-territory streaming rollout.
+  releaseCampaign: {
+    title: "wish.",
+    releaseDate: "2026-08-28T00:00:00",
+
+    // DistroKid usually creates this slug from the title. VERIFY the URL in
+    // your DistroKid dashboard before launch; if your HyperFollow URL differs,
+    // replace only this line.
+    preSaveUrl: "https://distrokid.com/hyperfollow/v3breaks/wish",
+
+    // After release, paste the direct Spotify track URL here if you want row 01
+    // to go straight to Spotify. If left empty, it keeps using HyperFollow,
+    // which normally turns into a multi-platform listen page after release.
+    liveUrl: "",
+  },
+
   platforms: [
     {
       name: "Spotify",

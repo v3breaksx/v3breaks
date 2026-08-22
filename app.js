@@ -33,21 +33,133 @@
   }
 
   const platformGrid = $("#platform-grid");
-  if (platformGrid) {
-    visible(config.platforms).forEach((item, index) => {
-      const link = document.createElement("a");
-      link.className = "platform-link";
-      link.href = item.url;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.innerHTML = `
-        <span class="platform-index">${String(index + 1).padStart(2, "0")}</span>
-        <span class="platform-name">${item.name}</span>
-        <span class="platform-meta">${item.meta || "listen"}</span>
-        <span class="platform-arrow" aria-hidden="true">&#8599;</span>
-      `;
-      platformGrid.appendChild(link);
+  const releaseCampaign = config.releaseCampaign || null;
+  const releaseDate = releaseCampaign?.releaseDate ? new Date(releaseCampaign.releaseDate) : null;
+  const releaseDateIsValid = Boolean(releaseDate && !Number.isNaN(releaseDate.getTime()));
+
+  const makePlatformRow = (item, index, featured = false) => {
+    const link = document.createElement("a");
+    link.className = `platform-link${featured ? " platform-link-release" : ""}`;
+    link.href = item.url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.innerHTML = `
+      <span class="platform-index">${String(index + 1).padStart(2, "0")}</span>
+      <span class="platform-name">${item.name}</span>
+      <span class="platform-meta">${item.meta || "listen"}</span>
+      <span class="platform-arrow" aria-hidden="true">&#8599;</span>
+    `;
+    return link;
+  };
+
+  const campaignLiveUrl = () => {
+    const live = String(releaseCampaign?.liveUrl || "").trim();
+    const preSave = String(releaseCampaign?.preSaveUrl || "").trim();
+    return live || preSave;
+  };
+
+  const renderPlatforms = (released) => {
+    if (!platformGrid) return;
+    platformGrid.replaceChildren();
+
+    let index = 0;
+    const releaseUrl = campaignLiveUrl();
+    if (released && releaseCampaign?.title && releaseUrl) {
+      platformGrid.appendChild(makePlatformRow({
+        name: releaseCampaign.title,
+        url: releaseUrl,
+        meta: "new single"
+      }, index++, true));
+    }
+
+    visible(config.platforms).forEach((item) => {
+      platformGrid.appendChild(makePlatformRow(item, index++));
     });
+  };
+
+  renderPlatforms(Boolean(releaseDateIsValid && Date.now() >= releaseDate.getTime()));
+
+  const countdownSection = $("#release-countdown");
+  const countdownClock = $("#release-countdown-clock");
+  const countdownCta = $("#release-countdown-cta");
+  const countdownCtaLabel = $("#release-cta-label");
+  const releaseStateLabel = $("#release-state-label");
+  const releaseDateLabel = $("#release-date-label");
+  const releaseCampaignTitle = $("#release-campaign-title");
+  const releaseDays = $("#release-days");
+  const releaseHours = $("#release-hours");
+  const releaseMinutes = $("#release-minutes");
+  const releaseSeconds = $("#release-seconds");
+  let countdownTimer = null;
+  let lastReleasedState = null;
+
+  const pad2 = (value) => String(Math.max(0, value)).padStart(2, "0");
+
+  const renderReleaseCampaign = () => {
+    if (!countdownSection || !releaseCampaign || !releaseDateIsValid) {
+      if (countdownSection) countdownSection.hidden = true;
+      return;
+    }
+
+    const now = Date.now();
+    const target = releaseDate.getTime();
+    const remaining = target - now;
+    const released = remaining <= 0;
+    const destination = campaignLiveUrl();
+
+    countdownSection.hidden = false;
+    countdownSection.classList.toggle("is-live", released);
+    if (releaseCampaignTitle) releaseCampaignTitle.textContent = releaseCampaign.title || "new music";
+
+    if (countdownCta) {
+      if (destination) {
+        countdownCta.href = destination;
+        countdownCta.removeAttribute("aria-disabled");
+      } else {
+        countdownCta.removeAttribute("href");
+        countdownCta.setAttribute("aria-disabled", "true");
+      }
+    }
+
+    if (released) {
+      if (releaseStateLabel) releaseStateLabel.textContent = "OUT NOW";
+      if (releaseDateLabel) releaseDateLabel.textContent = "NEW SINGLE";
+      if (countdownCtaLabel) countdownCtaLabel.textContent = "LISTEN NOW";
+      if (countdownClock) countdownClock.hidden = true;
+    } else {
+      if (releaseStateLabel) releaseStateLabel.textContent = "UP NEXT";
+      if (releaseDateLabel) {
+        releaseDateLabel.textContent = releaseDate.toLocaleDateString(undefined, { month: "short", day: "numeric" }).toUpperCase();
+      }
+      if (countdownCtaLabel) countdownCtaLabel.textContent = "PRE-SAVE";
+      if (countdownClock) countdownClock.hidden = false;
+
+      const totalSeconds = Math.max(0, Math.floor(remaining / 1000));
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      if (releaseDays) releaseDays.textContent = pad2(days);
+      if (releaseHours) releaseHours.textContent = pad2(hours);
+      if (releaseMinutes) releaseMinutes.textContent = pad2(minutes);
+      if (releaseSeconds) releaseSeconds.textContent = pad2(seconds);
+    }
+
+    if (released !== lastReleasedState) {
+      renderPlatforms(released);
+      lastReleasedState = released;
+    }
+  };
+
+  if (countdownSection && releaseCampaign && releaseDateIsValid) {
+    renderReleaseCampaign();
+    countdownTimer = window.setInterval(renderReleaseCampaign, 1000);
+    window.addEventListener("pagehide", () => {
+      if (countdownTimer) window.clearInterval(countdownTimer);
+    }, { once: true });
+  } else if (countdownSection) {
+    countdownSection.hidden = true;
   }
 
   const release = config.latestRelease;
@@ -108,20 +220,27 @@
       }
     };
 
-    const resetTurnstile = () => {
+    const resetSubmissionState = () => {
       clearChallengeTimer();
       pendingTurnstileSubmit = false;
+      setSending(false, false);
+      submitLabel.textContent = defaultSubmitLabel;
+    };
+
+    const resetTurnstile = () => {
       turnstileToken = "";
       if (turnstileWidgetId !== null && window.turnstile) {
         try {
           window.turnstile.reset(turnstileWidgetId);
         } catch (_) {
-          // A page navigation or widget teardown can make reset unnecessary.
+          // Widget may already have refreshed itself.
         }
       }
     };
 
     const sendContactForm = async () => {
+      if (!turnstileToken) return;
+
       pendingTurnstileSubmit = false;
       clearChallengeTimer();
 
@@ -154,7 +273,7 @@
         }
 
         if (!response.ok || payload.ok === false) {
-          throw new Error(payload.error || "Direct send unavailable");
+          throw new Error(payload.error || "Could not send right now.");
         }
 
         form.reset();
@@ -169,8 +288,44 @@
       } finally {
         window.clearTimeout(timeout);
         setSending(false, false);
+        turnstileToken = "";
         resetTurnstile();
       }
+    };
+
+    const describeTurnstileError = (rawCode) => {
+      const code = String(rawCode || "");
+
+      if (["110100", "110110", "400020"].includes(code)) {
+        return "The contact security setup needs attention. Please try again later.";
+      }
+
+      if (code === "110200") {
+        return "The contact security setup is not authorized for this domain yet.";
+      }
+
+      if (code === "400070") {
+        return "The contact security check is temporarily disabled.";
+      }
+
+      if (code === "200500") {
+        return "The security check could not load. Try disabling an ad blocker or privacy extension, then try again.";
+      }
+
+      if (code === "200100") {
+        return "The security check detected a browser clock or cache problem. Refresh the page and try again.";
+      }
+
+      if (code.startsWith("300") || code.startsWith("600")) {
+        return "The security check could not verify this browser. Refresh the page or try another browser/network.";
+      }
+
+      return "Security check had a temporary problem. Please try again.";
+    };
+
+    const isPermanentTurnstileError = (rawCode) => {
+      const code = String(rawCode || "");
+      return ["110100", "110110", "110200", "200100", "400020", "400070"].includes(code);
     };
 
     const initTurnstile = () => {
@@ -178,12 +333,18 @@
       if (turnstileWidgetId !== null) return true;
 
       try {
+        // Use Turnstile's normal render-time execution. It prepares a token in
+        // the background before the visitor clicks Send, while interaction-only
+        // appearance keeps the widget invisible unless Cloudflare needs input.
         turnstileWidgetId = window.turnstile.render(turnstileContainer, {
           sitekey: turnstileSiteKey,
           action: "contact",
-          execution: "execute",
           appearance: "interaction-only",
           theme: "light",
+          retry: "auto",
+          "retry-interval": 2000,
+          "refresh-expired": "auto",
+          "refresh-timeout": "auto",
           callback: (token) => {
             turnstileToken = token;
             clearChallengeTimer();
@@ -191,24 +352,36 @@
               sendContactForm();
             }
           },
-          "error-callback": () => {
-            resetTurnstile();
-            setSending(false, false);
-            submitLabel.textContent = defaultSubmitLabel;
-            setFormStatus("Security check could not complete. Please try again.", "error");
+          "error-callback": (errorCode) => {
+            console.warn("Turnstile client error", errorCode);
+            turnstileToken = "";
+
+            if (isPermanentTurnstileError(errorCode)) {
+              resetSubmissionState();
+              setFormStatus(describeTurnstileError(errorCode), "error");
+            } else if (pendingTurnstileSubmit) {
+              // Turnstile retries transient failures automatically. Keep the
+              // submission pending so the success callback can continue it.
+              setSending(true, true);
+              submitLabel.textContent = "Checking...";
+              setFormStatus("Security check had a temporary problem. Retrying...", "");
+            }
+
+            return true;
           },
           "expired-callback": () => {
             turnstileToken = "";
           },
           "timeout-callback": () => {
-            resetTurnstile();
-            setSending(false, false);
-            submitLabel.textContent = defaultSubmitLabel;
-            setFormStatus("Security check timed out. Please try again.", "error");
+            turnstileToken = "";
+            if (pendingTurnstileSubmit) {
+              setFormStatus("Security check timed out and is retrying...", "");
+            }
           }
         });
         return true;
-      } catch (_) {
+      } catch (error) {
+        console.warn("Turnstile could not initialize", error);
         return false;
       }
     };
@@ -232,34 +405,37 @@
       }
 
       if (!turnstileConfigured) {
-        setFormStatus("Spam protection is not configured yet. Add your Cloudflare Turnstile Site Key first.", "error");
+        setFormStatus("Contact security is not configured yet.", "error");
         return;
       }
 
       if (!initTurnstile() || turnstileWidgetId === null) {
-        setFormStatus("Security check is still loading. Try again in a moment.", "error");
+        setFormStatus("Security check is still loading. Refresh the page and try again.", "error");
         return;
       }
 
+      // In the normal case Turnstile already prepared a fresh token while the
+      // visitor filled in the form, so the send begins immediately.
+      if (turnstileToken) {
+        sendContactForm();
+        return;
+      }
+
+      // If Cloudflare still needs to finish a challenge, wait for the callback.
       pendingTurnstileSubmit = true;
       setSending(true, true);
       submitLabel.textContent = "Checking...";
+      setFormStatus("Completing security check...", "");
 
       challengeTimer = window.setTimeout(() => {
+        resetSubmissionState();
         resetTurnstile();
-        setSending(false, false);
-        submitLabel.textContent = defaultSubmitLabel;
-        setFormStatus("Security check took too long. Please try again.", "error");
-      }, 20000);
+        setFormStatus("Security check took too long. Please refresh and try again.", "error");
+      }, 25000);
 
-      try {
-        window.turnstile.execute(turnstileWidgetId);
-      } catch (_) {
-        resetTurnstile();
-        setSending(false, false);
-        submitLabel.textContent = defaultSubmitLabel;
-        setFormStatus("Security check could not start. Please refresh and try again.", "error");
-      }
+      // reset() starts a fresh render-mode challenge if the previous token was
+      // unavailable or expired. Cloudflare will retry transient failures too.
+      resetTurnstile();
     });
   }
 

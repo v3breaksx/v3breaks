@@ -22,3 +22,16 @@ Aug 20 polish:
 - added /privacy/ in the same visual system
 - added Privacy links to footers and contact-form note
 - added privacy page to sitemap.xml
+
+Privacy simplification:
+- replaced the technical privacy policy with a shorter plain-language version
+- removed detailed infrastructure, anti-spam, provider, fingerprint and implementation descriptions
+- kept only what visitors need to know: contact data, service providers, basic analytics, external links and privacy questions
+
+
+Release campaign update (Aug 22, 2026):
+- added top-of-page countdown for wish.
+- added pre-save / out-now CTA
+- automatic Aug 28 state switch
+- wish. automatically becomes the first Listen row after release
+- added release-countdown.css

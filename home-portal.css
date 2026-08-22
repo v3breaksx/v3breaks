@@ -1,0 +1,192 @@
+/* Homepage release portal — intentionally isolated so this section stays
+   visually consistent even as the main stylesheet evolves. */
+.release-portal {
+  width: 100%;
+  max-width: none;
+  position: relative;
+  overflow: hidden;
+  background: var(--ink, #11110f);
+  color: var(--paper, #f2efe7);
+  border: 0;
+}
+
+.release-portal::before {
+  content: "";
+  position: absolute;
+  inset: -42% -12%;
+  pointer-events: none;
+  background: radial-gradient(circle at 72% 42%, rgba(45, 53, 255, .29), rgba(45, 53, 255, 0) 36%);
+  opacity: .66;
+  transform: scale(1);
+  transition: opacity 420ms ease, transform 720ms cubic-bezier(.2,.75,.25,1);
+}
+
+.release-portal::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(17,17,15,.20), rgba(17,17,15,0) 48%, rgba(45,53,255,.035));
+}
+
+.release-portal-link {
+  position: relative;
+  z-index: 2;
+  display: block;
+  color: inherit !important;
+  text-decoration: none !important;
+}
+
+.release-portal-inner {
+  width: min(100% - (var(--pad, 44px) * 2), var(--max, 1500px));
+  min-height: clamp(560px, 72svh, 820px);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 70px);
+  align-items: center;
+  padding: clamp(100px, 12vw, 190px) 0;
+}
+
+.release-portal-label {
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 7px;
+  color: #8f8b84;
+  font-size: 10px;
+  line-height: 1.25;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+
+.release-portal-label span:first-child {
+  color: #8e94ff;
+}
+
+.release-portal-copy {
+  min-width: 0;
+}
+
+.release-portal-copy h2,
+.release-portal-copy h2 * {
+  text-decoration: none !important;
+}
+
+.release-portal-copy h2 {
+  max-width: 12ch;
+  margin: 0;
+  color: var(--paper, #f2efe7);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(62px, 9vw, 146px);
+  font-style: italic;
+  font-weight: 400;
+  line-height: .82;
+  letter-spacing: -.065em;
+}
+
+.release-portal-copy h2 em {
+  color: #8e94ff;
+  font-style: inherit;
+  font-weight: inherit;
+}
+
+.release-portal-bottom {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 34px;
+  align-items: end;
+  margin-top: clamp(52px, 7vw, 88px);
+  padding-top: 18px;
+  border-top: 1px solid rgba(242, 239, 231, .26);
+}
+
+.release-portal-bottom p {
+  max-width: 38ch;
+  margin: 0;
+  color: #aaa69f;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.release-portal-cta {
+  width: max-content;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(242, 239, 231, .45);
+  color: var(--paper, #f2efe7);
+  font-size: 10px;
+  line-height: 1.2;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  transition: gap 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.release-portal-cta span {
+  display: inline-block;
+  transition: transform 180ms cubic-bezier(.2,.75,.25,1);
+}
+
+.release-portal-link:hover .release-portal-cta,
+.release-portal-link:focus-visible .release-portal-cta {
+  gap: 20px;
+  border-color: #fff;
+  color: #fff;
+}
+
+.release-portal-link:hover .release-portal-cta span,
+.release-portal-link:focus-visible .release-portal-cta span {
+  transform: translate3d(3px, -3px, 0);
+}
+
+.release-portal:has(.release-portal-link:hover)::before,
+.release-portal:has(.release-portal-link:focus-visible)::before {
+  opacity: .88;
+  transform: scale(1.045) translate3d(1%, 0, 0);
+}
+
+@media (max-width: 900px) {
+  .release-portal-inner {
+    grid-template-columns: 84px minmax(0, 1fr);
+    gap: 24px;
+  }
+}
+
+@media (max-width: 620px) {
+  .release-portal-inner {
+    width: min(100% - 36px, var(--max, 1500px));
+    min-height: 610px;
+    grid-template-columns: 1fr;
+    align-content: center;
+    padding: 82px 0;
+  }
+
+  .release-portal-label {
+    flex-direction: row;
+    justify-content: space-between;
+    margin-bottom: 34px;
+  }
+
+  .release-portal-copy h2 {
+    max-width: 9ch;
+    font-size: clamp(58px, 18vw, 96px);
+    line-height: .84;
+  }
+
+  .release-portal-bottom {
+    grid-template-columns: 1fr;
+    align-items: start;
+    margin-top: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .release-portal::before,
+  .release-portal-cta,
+  .release-portal-cta span {
+    transition: none !important;
+  }
+}
