@@ -1,4 +1,4 @@
-v3 breaks — START HERE
+v3 breaks - START HERE
 ======================
 
 This is your current production-ready version. Your own design/content changes were kept.

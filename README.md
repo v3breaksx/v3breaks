@@ -23,10 +23,10 @@ The current artwork path and the other content/design changes from the supplied 
 
 Under **Workers & Pages > v3breaks > Settings > Variables and Secrets**, keep:
 
-- `RESEND_API_KEY` — encrypted Secret
-- `CONTACT_TO_EMAIL` — private destination inbox
-- `CONTACT_FROM_EMAIL` — Resend sender
-- `TURNSTILE_SECRET_KEY` — encrypted Secret
+- `RESEND_API_KEY` - encrypted Secret
+- `CONTACT_TO_EMAIL` - private destination inbox
+- `CONTACT_FROM_EMAIL` - Resend sender
+- `TURNSTILE_SECRET_KEY` - encrypted Secret
 
 The Turnstile **Site Key** is public and lives in `site-config.js`.
 

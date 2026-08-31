@@ -1,4 +1,4 @@
-/* Privacy page — same editorial system as the rest of v3breaks.com */
+/* Privacy page - same editorial system as the rest of v3breaks.com */
 .privacy-main,
 .privacy-footer {
   width: min(100% - (var(--pad) * 2), var(--max));

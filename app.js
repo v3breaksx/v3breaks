@@ -58,6 +58,13 @@
     return live || preSave;
   };
 
+  const campaignCtaUrl = (released) => {
+    const listen = String(releaseCampaign?.listenUrl || "").trim();
+    const preSave = String(releaseCampaign?.preSaveUrl || "").trim();
+    const live = String(releaseCampaign?.liveUrl || "").trim();
+    return released ? (listen || preSave || live) : (preSave || listen || live);
+  };
+
   const renderPlatforms = (released) => {
     if (!platformGrid) return;
     platformGrid.replaceChildren();
@@ -105,7 +112,7 @@
     const target = releaseDate.getTime();
     const remaining = target - now;
     const released = remaining <= 0;
-    const destination = campaignLiveUrl();
+    const destination = campaignCtaUrl(released);
 
     countdownSection.hidden = false;
     countdownSection.classList.toggle("is-live", released);
@@ -277,13 +284,13 @@
         }
 
         form.reset();
-        setFormStatus("Sent. Thanks - your message is on its way.", "success");
+        setFormStatus("Sent. Thanks.", "success");
         submitLabel.textContent = "Message sent";
         window.setTimeout(() => {
           submitLabel.textContent = defaultSubmitLabel;
         }, 3200);
       } catch (error) {
-        setFormStatus(error?.message || "Could not send right now. Please try again in a moment.", "error");
+        setFormStatus(error?.message || "Could not send. Try again in a moment.", "error");
         submitLabel.textContent = defaultSubmitLabel;
       } finally {
         window.clearTimeout(timeout);
@@ -297,30 +304,30 @@
       const code = String(rawCode || "");
 
       if (["110100", "110110", "400020"].includes(code)) {
-        return "The contact security setup needs attention. Please try again later.";
+        return "Contact security is not working right now. Try again later.";
       }
 
       if (code === "110200") {
-        return "The contact security setup is not authorized for this domain yet.";
+        return "Contact security is not set up for this domain yet.";
       }
 
       if (code === "400070") {
-        return "The contact security check is temporarily disabled.";
+        return "Contact security is temporarily unavailable.";
       }
 
       if (code === "200500") {
-        return "The security check could not load. Try disabling an ad blocker or privacy extension, then try again.";
+        return "Security check did not load. Try disabling an ad blocker, then try again.";
       }
 
       if (code === "200100") {
-        return "The security check detected a browser clock or cache problem. Refresh the page and try again.";
+        return "Security check failed. Refresh the page and try again.";
       }
 
       if (code.startsWith("300") || code.startsWith("600")) {
-        return "The security check could not verify this browser. Refresh the page or try another browser/network.";
+        return "Security check failed. Refresh the page or try another browser.";
       }
 
-      return "Security check had a temporary problem. Please try again.";
+      return "Security check failed. Try again.";
     };
 
     const isPermanentTurnstileError = (rawCode) => {
@@ -364,7 +371,7 @@
               // submission pending so the success callback can continue it.
               setSending(true, true);
               submitLabel.textContent = "Checking...";
-              setFormStatus("Security check had a temporary problem. Retrying...", "");
+              setFormStatus("Security check failed. Trying again...", "");
             }
 
             return true;
@@ -375,7 +382,7 @@
           "timeout-callback": () => {
             turnstileToken = "";
             if (pendingTurnstileSubmit) {
-              setFormStatus("Security check timed out and is retrying...", "");
+              setFormStatus("Security check timed out. Trying again...", "");
             }
           }
         });
@@ -410,7 +417,7 @@
       }
 
       if (!initTurnstile() || turnstileWidgetId === null) {
-        setFormStatus("Security check is still loading. Refresh the page and try again.", "error");
+        setFormStatus("Security check is still loading. Refresh and try again.", "error");
         return;
       }
 
@@ -425,12 +432,12 @@
       pendingTurnstileSubmit = true;
       setSending(true, true);
       submitLabel.textContent = "Checking...";
-      setFormStatus("Completing security check...", "");
+      setFormStatus("Checking...", "");
 
       challengeTimer = window.setTimeout(() => {
         resetSubmissionState();
         resetTurnstile();
-        setFormStatus("Security check took too long. Please refresh and try again.", "error");
+        setFormStatus("Security check took too long. Refresh and try again.", "error");
       }, 25000);
 
       // reset() starts a fresh render-mode challenge if the previous token was

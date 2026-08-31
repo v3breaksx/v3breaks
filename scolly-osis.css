@@ -1,4 +1,4 @@
-/* scolly osis — side-project page, built from the v3 breaks visual system */
+/* scolly osis - side-project page, built from the v3 breaks visual system */
 .scolly-page .nav a[aria-current="page"] {
   color: var(--ink);
 }

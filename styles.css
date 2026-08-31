@@ -1152,7 +1152,7 @@ main,
 }
 
 
-/* Releases doorway — one focused portal instead of duplicating the archive */
+/* Releases doorway - one focused portal instead of duplicating the archive */
 .release-portal {
   width: 100%;
   position: relative;

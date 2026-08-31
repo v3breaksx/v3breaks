@@ -1,5 +1,5 @@
 /*
-  v3 breaks — QUICK EDIT FILE
+  v3 breaks - QUICK EDIT FILE
   ---------------------------
   This is the main file to edit when links, release information, support links,
   socials, or contact details change.
@@ -11,7 +11,7 @@ window.v3Config = {
   artist: {
     name: "v3 breaks",
     kicker: "independent electronic music",
-    tagline: "Fast breaks, fractured atmosphere, late-night emotion.",
+    tagline: "fast breaks and sad music.",
   },
 
   // Current release campaign. The release date remains here so the same
@@ -20,15 +20,13 @@ window.v3Config = {
     title: "wish.",
     releaseDate: "2026-08-28T00:00:00",
 
-    // DistroKid usually creates this slug from the title. VERIFY the URL in
-    // your DistroKid dashboard before launch; if your HyperFollow URL differs,
-    // replace only this line.
+    // DistroKid HyperFollow is the main multi-platform release destination.
+    // Keep this for the large PRE-SAVE / LISTEN NOW campaign button.
     preSaveUrl: "https://distrokid.com/hyperfollow/v3breaks/wish",
+    listenUrl: "https://distrokid.com/hyperfollow/v3breaks/wish",
 
-    // After release, paste the direct Spotify track URL here if you want row 01
-    // to go straight to Spotify. If left empty, it keeps using HyperFollow,
-    // which normally turns into a multi-platform listen page after release.
-    liveUrl: "https://distrokid.com/hyperfollow/v3breaks/wish",
+    // The featured row in "Choose where you listen" goes directly to Spotify.
+    liveUrl: "https://open.spotify.com/track/0bzwdRqxeVFb3T3EZVAPgf?si=dd1309e04d804331",
   },
 
   platforms: [
@@ -69,7 +67,7 @@ window.v3Config = {
     type: "Single",
     year: "2026",
     description:
-      "wish. is out now — listen to the newest v3 breaks single.",
+      "wish. is out now. listen here.",
     artwork: "assets/1691.jpg",
     links: [],
   },

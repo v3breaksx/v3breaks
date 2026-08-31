@@ -1,4 +1,4 @@
-/* v3 breaks — release archive page */
+/* v3 breaks - release archive page */
 .releases-page .nav a[aria-current="page"] {
   color: var(--ink);
 }
@@ -521,7 +521,7 @@
 }
 
 
-/* wish. — current release */
+/* wish. - current release */
 .featured-art-link {
   display: block;
   color: inherit;

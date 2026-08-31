@@ -1,0 +1,8 @@
+v3 breaks - wish. OUT NOW update
+
+- Source: current GitHub archive supplied by the user
+- Top OUT NOW / LISTEN NOW button: DistroKid HyperFollow
+- First Listen row (wish.): direct Spotify track
+- Releases page: wish. is featured and row 01
+- Homepage metadata/structured data updated for wish.
+- Favicon/icon files and icon markup were intentionally not changed.
