@@ -14,9 +14,8 @@ window.v3Config = {
     tagline: "Fast breaks, fractured atmosphere, late-night emotion.",
   },
 
-  // Upcoming release campaign. The date has no timezone on purpose: the
-  // countdown targets midnight Aug 28 in each visitor's local timezone, which
-  // matches the usual territory-by-territory streaming rollout.
+  // Current release campaign. The release date remains here so the same
+  // component can automatically switch between pre-save and out-now states.
   releaseCampaign: {
     title: "wish.",
     releaseDate: "2026-08-28T00:00:00",
@@ -29,7 +28,7 @@ window.v3Config = {
     // After release, paste the direct Spotify track URL here if you want row 01
     // to go straight to Spotify. If left empty, it keeps using HyperFollow,
     // which normally turns into a multi-platform listen page after release.
-    liveUrl: "",
+    liveUrl: "https://distrokid.com/hyperfollow/v3breaks/wish",
   },
 
   platforms: [
@@ -66,11 +65,11 @@ window.v3Config = {
   ],
 
   latestRelease: {
-    title: "I live my life in a false awakening",
+    title: "wish.",
     type: "Single",
     year: "2026",
     description:
-      "Find the latest music from v3 breaks on your preferred platform.",
+      "wish. is out now — listen to the newest v3 breaks single.",
     artwork: "assets/1691.jpg",
     links: [],
   },

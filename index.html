@@ -6,59 +6,69 @@
     <meta name="theme-color" content="#f2efe7" />
     <meta name="color-scheme" content="light" />
 
-    <title>heart breaks</title>
-    <meta
-      name="description"
-      content="Listen to releases, support future music, or get in touch for collaborations."
-    />
+    <title>v3 breaks — wish. out now</title>
+    <meta name="description" content="wish. is out now. Listen to the new single from v3 breaks, explore the release archive, side project, and more." />
     <link rel="canonical" href="https://v3breaks.com/" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="v3 breaks" />
     <meta property="og:url" content="https://v3breaks.com/" />
-    <meta property="og:title" content=" Independent music producer" />
-    <meta
-      property="og:description"
-      content="Listen to v3 breaks, discover the latest release, support future music, or collaborate."
-    />
+    <meta property="og:title" content="wish. — out now | v3 breaks" />
+    <meta property="og:description" content="wish. is out now. Listen to the new single from v3 breaks and explore the heart breaks world." />
     <meta property="og:image" content="https://v3breaks.com/assets/1691.jpg" />
     <meta property="og:image:alt" content="v3 breaks release artwork" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta
-      name="twitter:title"
-      content="v3 breaks - Independent electronic music"
-    />
-    <meta
-      name="twitter:description"
-      content="Listen to v3 breaks, discover the latest release, support future music, or collaborate."
-    />
+    <meta name="twitter:title" content="wish. — out now | v3 breaks" />
+    <meta name="twitter:description" content="wish. is out now. Listen to the new single from v3 breaks." />
     <meta name="twitter:image" content="https://v3breaks.com/assets/1691.jpg" />
 
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/assets/favicon-48.png" sizes="48x48" type="image/png" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="stylesheet" href="/styles.css?v=20260822-1" />
     <link rel="stylesheet" href="/home-portal.css?v=20260822-1" />
-    <link rel="stylesheet" href="/release-countdown.css?v=20260822-1" />
+    <link rel="stylesheet" href="/release-countdown.css?v=20260831-1" />
     <script
       src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
       defer
     ></script>
-    <script src="/site-config.js?v=20260822-1" defer></script>
-    <script src="/app.js?v=20260822-1" defer></script>
+    <script src="/site-config.js?v=20260831-1" defer></script>
+    <script src="/app.js?v=20260831-1" defer></script>
 
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "MusicGroup",
-        "name": "v3 breaks",
-        "url": "https://v3breaks.com/",
-        "sameAs": [
-          "https://open.spotify.com/artist/6aldeROmb108VI4Jcl51Ct",
-          "https://www.youtube.com/@v3breaks",
-          "https://music.apple.com/us/artist/v3-breaks/1711872313",
-          "https://v3breaks.bandcamp.com/",
-          "https://soundcloud.com/v3breaksx"
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://v3breaks.com/#website",
+            "url": "https://v3breaks.com/",
+            "name": "v3 breaks",
+            "alternateName": "heart breaks"
+          },
+          {
+            "@type": "MusicGroup",
+            "@id": "https://v3breaks.com/#artist",
+            "name": "v3 breaks",
+            "alternateName": "heart breaks",
+            "url": "https://v3breaks.com/",
+            "sameAs": [
+              "https://open.spotify.com/artist/6aldeROmb108VI4Jcl51Ct",
+              "https://www.youtube.com/@v3breaks",
+              "https://music.apple.com/us/artist/v3-breaks/1711872313",
+              "https://v3breaks.bandcamp.com/",
+              "https://soundcloud.com/v3breaksx"
+            ]
+          },
+          {
+            "@type": "MusicRecording",
+            "name": "wish.",
+            "datePublished": "2026-08-28",
+            "byArtist": { "@id": "https://v3breaks.com/#artist" },
+            "url": "https://distrokid.com/hyperfollow/v3breaks/wish"
+          }
         ]
       }
     </script>
@@ -96,18 +106,18 @@
     </header>
 
     <main id="main">
-      <section class="release-countdown" id="release-countdown" aria-label="Upcoming v3 breaks release">
+      <section class="release-countdown" id="release-countdown" aria-label="New v3 breaks single — wish. out now">
         <div class="release-countdown-inner">
           <div class="release-countdown-copy">
             <p class="release-countdown-kicker">
-              <span id="release-state-label">UP NEXT</span>
+              <span id="release-state-label">OUT NOW</span>
               <span aria-hidden="true">/</span>
-              <span id="release-date-label">AUG 28</span>
+              <span id="release-date-label">NEW SINGLE</span>
             </p>
             <p class="release-countdown-title" id="release-campaign-title">wish.</p>
           </div>
 
-          <div class="release-countdown-clock" id="release-countdown-clock" aria-live="polite" aria-label="Time until wish. releases">
+          <div class="release-countdown-clock" id="release-countdown-clock" aria-live="polite" aria-label="Time until wish. releases" hidden>
             <span><strong id="release-days">00</strong><small>days</small></span>
             <span><strong id="release-hours">00</strong><small>hours</small></span>
             <span><strong id="release-minutes">00</strong><small>min</small></span>
@@ -115,7 +125,7 @@
           </div>
 
           <a class="release-countdown-cta" id="release-countdown-cta" href="#" target="_blank" rel="noopener noreferrer">
-            <span id="release-cta-label">PRE-SAVE</span>
+            <span id="release-cta-label">LISTEN NOW</span>
             <span aria-hidden="true">↗</span>
           </a>
         </div>
@@ -133,7 +143,7 @@
         <div class="section-main">
           <div class="section-intro landing-intro">
             <h1 id="listen-title">Choose where<br />you listen.</h1>
-            <p>Find v3 breaks on your platform of choice</p>
+            <p><strong>wish.</strong> is out now. listen to the new single and the rest of v3 breaks wherever you listen.</p>
           </div>
           <div class="platform-list" id="platform-grid"></div>
         </div>
@@ -285,7 +295,7 @@
               role="status"
               aria-live="polite"
             ></p>
-            <p class="form-note">
+            <p class="form-note" data-nosnippet>
               Protected by Cloudflare Turnstile. Messages are sent directly to
               the v3 breaks inbox; your email address is not exposed on this
               page. <a class="inline-privacy-link" href="/privacy/">Privacy</a>.
@@ -295,7 +305,7 @@
       </section>
     </main>
 
-    <footer class="site-footer">
+    <footer class="site-footer" data-nosnippet>
       <div class="footer-top">
         <a class="footer-wordmark" href="#top">v3 breaks</a>
         <div class="social-links" id="social-links" aria-label="Social links">

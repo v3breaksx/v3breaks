@@ -59,6 +59,10 @@
   letter-spacing: -.065em;
 }
 
+.release-countdown-clock[hidden] {
+  display: none !important;
+}
+
 .release-countdown-clock {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
