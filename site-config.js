@@ -23,7 +23,7 @@ window.v3Config = {
     // DistroKid HyperFollow is the main multi-platform release destination.
     // Keep this for the large PRE-SAVE / LISTEN NOW campaign button.
     preSaveUrl: "https://distrokid.com/hyperfollow/v3breaks/wish",
-    listenUrl: "https://distrokid.com/hyperfollow/v3breaks/wish",
+    listenUrl: "https://open.spotify.com/track/0bzwdRqxeVFb3T3EZVAPgf?si=dd1309e04d804331",
 
     // The featured row in "Choose where you listen" goes directly to Spotify.
     liveUrl: "https://open.spotify.com/track/0bzwdRqxeVFb3T3EZVAPgf?si=dd1309e04d804331",

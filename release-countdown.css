@@ -4,7 +4,9 @@
   z-index: 1;
   width: 100%;
   overflow: hidden;
-  background: var(--ink);
+  background:
+    radial-gradient(circle at 78% 45%, rgba(45, 53, 255, .18) 0, rgba(45, 53, 255, 0) 34%),
+    linear-gradient(110deg, #11110f 0%, #11110f 42%, #12121a 70%, #16172c 100%);
   color: var(--paper);
   border-bottom: 1px solid rgba(242, 239, 231, .18);
 }
@@ -14,9 +16,22 @@
   position: absolute;
   inset: -80% -10%;
   pointer-events: none;
-  background: radial-gradient(circle at 72% 50%, rgba(45, 53, 255, .32), rgba(45, 53, 255, 0) 34%);
-  opacity: .72;
+  background:
+    radial-gradient(circle at 70% 20%, rgba(88, 95, 255, .18), rgba(88, 95, 255, 0) 30%),
+    linear-gradient(90deg, rgba(255, 255, 255, .015), rgba(255, 255, 255, 0));
+  opacity: .8;
   transform: translate3d(0, 0, 0);
+}
+
+.release-countdown::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(103, 109, 255, .55), transparent);
 }
 
 .release-countdown-inner {
@@ -105,7 +120,7 @@
   gap: 28px;
   padding: 0 13px 0 17px;
   border: 1px solid var(--blue);
-  background: var(--blue);
+  background: #343cff;
   color: #fff;
   text-decoration: none;
   font-size: 10px;
