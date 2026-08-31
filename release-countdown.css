@@ -17,14 +17,8 @@
   z-index: 0;
   pointer-events: none;
   background:
-    linear-gradient(90deg,
-      rgba(17, 17, 15, .96) 0%,
-      rgba(17, 17, 15, .86) 30%,
-      rgba(12, 12, 18, .58) 58%,
-      rgba(12, 13, 30, .72) 100%),
-    url("/assets/wish.jpg") center 48% / cover no-repeat;
-  filter: saturate(.88) contrast(1.04);
-  transform: scale(1.01);
+    radial-gradient(circle at 78% 48%, rgba(45, 53, 255, .16), transparent 34%),
+    linear-gradient(110deg, #11110f 0%, #11110f 42%, #11121a 72%, #151735 100%);
 }
 
 .release-countdown::after {
@@ -161,12 +155,8 @@
 
 .release-countdown.is-live::before {
   background:
-    linear-gradient(90deg,
-      rgba(17, 17, 15, .97) 0%,
-      rgba(17, 17, 15, .88) 28%,
-      rgba(11, 11, 18, .52) 58%,
-      rgba(14, 15, 40, .70) 100%),
-    url("/assets/wish.jpg") center 48% / cover no-repeat;
+    radial-gradient(circle at 78% 48%, rgba(45, 53, 255, .18), transparent 35%),
+    linear-gradient(110deg, #11110f 0%, #11110f 42%, #11121a 72%, #151735 100%);
 }
 
 .release-countdown.is-live .release-countdown-inner {
@@ -194,28 +184,25 @@
   min-width: 190px;
 }
 
-/* After release, row 01 becomes the single itself. */
+/* After release, row 01 becomes the single itself. Keep it part of the light list. */
 .platform-link-release {
   position: relative;
-  background: var(--ink);
-  color: var(--paper);
-  border-bottom-color: var(--ink);
+  color: var(--ink);
+  border-top: 1px solid var(--blue);
+  border-bottom-color: var(--line);
+  background: linear-gradient(90deg, rgba(45, 53, 255, .055), rgba(45, 53, 255, 0) 72%);
 }
 
 .platform-link-release .platform-index,
 .platform-link-release .platform-meta {
-  color: #a7a39b;
-}
-
-.platform-link-release .platform-meta {
-  color: #9297ff;
+  color: var(--blue);
 }
 
 .platform-link-release:hover,
 .platform-link-release:focus-visible {
-  color: #fff;
+  color: var(--blue);
   border-bottom-color: var(--blue);
-  background: linear-gradient(90deg, var(--ink), #15162b);
+  background-size: 100% 100%;
 }
 
 @media (max-width: 900px) {
@@ -235,15 +222,6 @@
   }
 
   
-.release-countdown.is-live::before {
-  background:
-    linear-gradient(90deg,
-      rgba(17, 17, 15, .97) 0%,
-      rgba(17, 17, 15, .88) 28%,
-      rgba(11, 11, 18, .52) 58%,
-      rgba(14, 15, 40, .70) 100%),
-    url("/assets/wish.jpg") center 48% / cover no-repeat;
-}
 
 .release-countdown.is-live .release-countdown-inner {
     grid-template-columns: 1fr auto;
@@ -263,15 +241,6 @@
 
   .release-countdown-inner,
   
-.release-countdown.is-live::before {
-  background:
-    linear-gradient(90deg,
-      rgba(17, 17, 15, .97) 0%,
-      rgba(17, 17, 15, .88) 28%,
-      rgba(11, 11, 18, .52) 58%,
-      rgba(14, 15, 40, .70) 100%),
-    url("/assets/wish.jpg") center 48% / cover no-repeat;
-}
 
 .release-countdown.is-live .release-countdown-inner {
     min-height: 0;

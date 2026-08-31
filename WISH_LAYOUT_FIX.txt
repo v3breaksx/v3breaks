@@ -1,0 +1,10 @@
+Replace these files in GitHub:
+- index.html
+- release-countdown.css
+- releases/index.html
+- releases.css
+
+Do NOT delete assets/wish.jpg. The release page now uses it.
+The favicon/icon files were not changed.
+
+If www.v3breaks.com and v3breaks.com show different versions, purge Cloudflare cache and redirect www to the apex domain.
