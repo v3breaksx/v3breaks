@@ -4,28 +4,33 @@
   z-index: 1;
   width: 100%;
   overflow: hidden;
-  background:
-    radial-gradient(circle at 78% 45%, rgba(45, 53, 255, .18) 0, rgba(45, 53, 255, 0) 34%),
-    linear-gradient(110deg, #11110f 0%, #11110f 42%, #12121a 70%, #16172c 100%);
+  background: #11110f;
   color: var(--paper);
   border-bottom: 1px solid rgba(242, 239, 231, .18);
+  isolation: isolate;
 }
 
 .release-countdown::before {
   content: "";
   position: absolute;
-  inset: -80% -10%;
+  inset: 0;
+  z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(circle at 70% 20%, rgba(88, 95, 255, .18), rgba(88, 95, 255, 0) 30%),
-    linear-gradient(90deg, rgba(255, 255, 255, .015), rgba(255, 255, 255, 0));
-  opacity: .8;
-  transform: translate3d(0, 0, 0);
+    linear-gradient(90deg,
+      rgba(17, 17, 15, .96) 0%,
+      rgba(17, 17, 15, .86) 30%,
+      rgba(12, 12, 18, .58) 58%,
+      rgba(12, 13, 30, .72) 100%),
+    url("/assets/wish.jpg") center 48% / cover no-repeat;
+  filter: saturate(.88) contrast(1.04);
+  transform: scale(1.01);
 }
 
 .release-countdown::after {
   content: "";
   position: absolute;
+  z-index: 2;
   left: 0;
   right: 0;
   bottom: 0;
@@ -36,6 +41,7 @@
 
 .release-countdown-inner {
   position: relative;
+  z-index: 1;
   width: min(100% - (var(--pad) * 2), var(--max));
   min-height: 142px;
   margin-inline: auto;
@@ -152,6 +158,17 @@
   opacity: .45;
 }
 
+
+.release-countdown.is-live::before {
+  background:
+    linear-gradient(90deg,
+      rgba(17, 17, 15, .97) 0%,
+      rgba(17, 17, 15, .88) 28%,
+      rgba(11, 11, 18, .52) 58%,
+      rgba(14, 15, 40, .70) 100%),
+    url("/assets/wish.jpg") center 48% / cover no-repeat;
+}
+
 .release-countdown.is-live .release-countdown-inner {
   grid-template-columns: 1fr auto;
 }
@@ -217,7 +234,18 @@
     border-right: 0;
   }
 
-  .release-countdown.is-live .release-countdown-inner {
+  
+.release-countdown.is-live::before {
+  background:
+    linear-gradient(90deg,
+      rgba(17, 17, 15, .97) 0%,
+      rgba(17, 17, 15, .88) 28%,
+      rgba(11, 11, 18, .52) 58%,
+      rgba(14, 15, 40, .70) 100%),
+    url("/assets/wish.jpg") center 48% / cover no-repeat;
+}
+
+.release-countdown.is-live .release-countdown-inner {
     grid-template-columns: 1fr auto;
   }
 
@@ -228,8 +256,24 @@
 }
 
 @media (max-width: 620px) {
+  .release-countdown::before,
+  .release-countdown.is-live::before {
+    background-position: 62% center;
+  }
+
   .release-countdown-inner,
-  .release-countdown.is-live .release-countdown-inner {
+  
+.release-countdown.is-live::before {
+  background:
+    linear-gradient(90deg,
+      rgba(17, 17, 15, .97) 0%,
+      rgba(17, 17, 15, .88) 28%,
+      rgba(11, 11, 18, .52) 58%,
+      rgba(14, 15, 40, .70) 100%),
+    url("/assets/wish.jpg") center 48% / cover no-repeat;
+}
+
+.release-countdown.is-live .release-countdown-inner {
     min-height: 0;
     grid-template-columns: 1fr;
     gap: 20px;
