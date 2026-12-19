@@ -20,3 +20,9 @@
 /*.js
   Cache-Control: public, max-age=300, must-revalidate
 
+
+/cds/registry.json
+  Cache-Control: no-store
+
+/cds/shop.js
+  Cache-Control: no-cache

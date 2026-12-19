@@ -11,7 +11,6 @@ window.v3Config = {
   artist: {
     name: "v3 breaks",
     kicker: "independent electronic music",
-    tagline: "fast breaks and sad music.",
   },
 
   // Current release campaign. The release date remains here so the same
@@ -25,7 +24,7 @@ window.v3Config = {
     preSaveUrl: "https://distrokid.com/hyperfollow/v3breaks/wish",
     listenUrl: "https://open.spotify.com/track/0bzwdRqxeVFb3T3EZVAPgf?si=dd1309e04d804331",
 
-    // The featured row in "Choose where you listen" goes directly to Spotify.
+    // Backup track destination for the banner.
     liveUrl: "https://open.spotify.com/track/0bzwdRqxeVFb3T3EZVAPgf?si=dd1309e04d804331",
   },
 
@@ -68,7 +67,7 @@ window.v3Config = {
     year: "2026",
     description:
       "wish. is out now. listen here.",
-    artwork: "assets/1691.jpg",
+    artwork: "assets/wish.jpg",
     links: [],
   },
 
@@ -111,6 +110,6 @@ window.v3Config = {
     { name: "Bandcamp", url: "https://v3breaks.bandcamp.com/" },
     { name: "SoundCloud", url: "https://soundcloud.com/v3breaksx" },
     { name: "TikTok", url: "https://www.tiktok.com/@v3breaks" },
-    { name: "Instagram", url: "https://soundcloud.com/v3breaksx" },
+    { name: "Instagram", url: "https://www.instagram.com/v3breaksx/" },
   ],
 };

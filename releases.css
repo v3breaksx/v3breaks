@@ -428,7 +428,7 @@
   }
 
   .releases-hero-copy h1 {
-    font-size: clamp(78px, 26vw, 124px);
+    font-size: min(22vw, 124px);
   }
 
   .releases-hero-copy p {

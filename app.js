@@ -22,7 +22,6 @@
   };
 
   setText("#artist-kicker", config.artist.kicker);
-  setText("#artist-tagline", config.artist.tagline);
 
   const heroActions = $("#hero-actions");
   if (heroActions) {
@@ -37,25 +36,18 @@
   const releaseDate = releaseCampaign?.releaseDate ? new Date(releaseCampaign.releaseDate) : null;
   const releaseDateIsValid = Boolean(releaseDate && !Number.isNaN(releaseDate.getTime()));
 
-  const makePlatformRow = (item, index, featured = false) => {
+  const makePlatformRow = (item, index) => {
     const link = document.createElement("a");
-    link.className = `platform-link${featured ? " platform-link-release" : ""}`;
+    link.className = "platform-link";
     link.href = item.url;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
     link.innerHTML = `
       <span class="platform-index">${String(index + 1).padStart(2, "0")}</span>
       <span class="platform-name">${item.name}</span>
-      <span class="platform-meta">${item.meta || "listen"}</span>
       <span class="platform-arrow" aria-hidden="true">&#8599;</span>
     `;
     return link;
-  };
-
-  const campaignLiveUrl = () => {
-    const live = String(releaseCampaign?.liveUrl || "").trim();
-    const preSave = String(releaseCampaign?.preSaveUrl || "").trim();
-    return live || preSave;
   };
 
   const campaignCtaUrl = (released) => {
@@ -65,26 +57,13 @@
     return released ? (listen || preSave || live) : (preSave || listen || live);
   };
 
-  const renderPlatforms = (released) => {
-    if (!platformGrid) return;
+  // The release banner and artist links have separate destinations.
+  if (platformGrid) {
     platformGrid.replaceChildren();
-
-    let index = 0;
-    const releaseUrl = campaignLiveUrl();
-    if (released && releaseCampaign?.title && releaseUrl) {
-      platformGrid.appendChild(makePlatformRow({
-        name: releaseCampaign.title,
-        url: releaseUrl,
-        meta: "new single"
-      }, index++, true));
-    }
-
-    visible(config.platforms).forEach((item) => {
-      platformGrid.appendChild(makePlatformRow(item, index++));
+    visible(config.platforms).forEach((item,index) => {
+      platformGrid.appendChild(makePlatformRow(item,index));
     });
-  };
-
-  renderPlatforms(Boolean(releaseDateIsValid && Date.now() >= releaseDate.getTime()));
+  }
 
   const countdownSection = $("#release-countdown");
   const countdownClock = $("#release-countdown-clock");
@@ -153,18 +132,24 @@
       if (releaseSeconds) releaseSeconds.textContent = pad2(seconds);
     }
 
-    if (released !== lastReleasedState) {
-      renderPlatforms(released);
-      lastReleasedState = released;
-    }
+    lastReleasedState = released;
   };
 
   if (countdownSection && releaseCampaign && releaseDateIsValid) {
-    renderReleaseCampaign();
-    countdownTimer = window.setInterval(renderReleaseCampaign, 1000);
-    window.addEventListener("pagehide", () => {
-      if (countdownTimer) window.clearInterval(countdownTimer);
-    }, { once: true });
+    const stopClock = () => { clearInterval(countdownTimer); countdownTimer = null; };
+    const syncClock = () => {
+      stopClock();
+      renderReleaseCampaign();
+      if (releaseDate.getTime() > Date.now()) {
+        countdownTimer = window.setInterval(() => {
+          renderReleaseCampaign();
+          if (lastReleasedState) stopClock();
+        }, 1000);
+      }
+    };
+    syncClock();
+    window.addEventListener("pageshow", syncClock);
+    window.addEventListener("pagehide", stopClock);
   } else if (countdownSection) {
     countdownSection.hidden = true;
   }
@@ -191,6 +176,10 @@
     visible(config.support).forEach((item, index) => supportLinks.appendChild(makeAction(item, index === 0)));
   }
 
+  if(new URLSearchParams(location.search).get("topic")==="cd") {
+    const topic=$("#contact-topic");
+    if(topic)topic.value="CD inquiry";
+  }
   const form = $("#contact-form");
   const formStatus = $("#form-status");
   if (form && formStatus) {
@@ -206,6 +195,8 @@
     let turnstileWidgetId = null;
     let turnstileToken = "";
     let pendingTurnstileSubmit = false;
+    let inFlight = false;
+    let successTimer;
     let challengeTimer = null;
 
     const setFormStatus = (message = "", state = "") => {
@@ -246,7 +237,8 @@
     };
 
     const sendContactForm = async () => {
-      if (!turnstileToken) return;
+      if (!turnstileToken || inFlight) return;
+      inFlight = true;
 
       pendingTurnstileSubmit = false;
       clearChallengeTimer();
@@ -279,14 +271,14 @@
           payload = {};
         }
 
-        if (!response.ok || payload.ok === false) {
-          throw new Error(payload.error || "Could not send right now.");
+        if (!response.ok || payload?.ok !== true) {
+          throw new Error(payload?.error || "Could not send right now.");
         }
 
         form.reset();
         setFormStatus("Sent. Thanks.", "success");
         submitLabel.textContent = "Message sent";
-        window.setTimeout(() => {
+        successTimer = window.setTimeout(() => {
           submitLabel.textContent = defaultSubmitLabel;
         }, 3200);
       } catch (error) {
@@ -294,6 +286,7 @@
         submitLabel.textContent = defaultSubmitLabel;
       } finally {
         window.clearTimeout(timeout);
+        inFlight = false;
         setSending(false, false);
         turnstileToken = "";
         resetTurnstile();
@@ -400,6 +393,8 @@
 
     form.addEventListener("submit", (event) => {
       event.preventDefault();
+      if (inFlight || pendingTurnstileSubmit) return;
+      clearTimeout(successTimer);
       setFormStatus();
 
       if (!form.reportValidity()) return;

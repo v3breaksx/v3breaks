@@ -26,132 +26,108 @@
 
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
     <link rel="manifest" href="/site.webmanifest" />
-    <link rel="stylesheet" href="/styles.css?v=20260820-1" />
-    <link rel="stylesheet" href="/privacy.css?v=20260820-1" />
-  </head>
+    <link rel="stylesheet" href="/styles.css?v=11" />
+    <link rel="stylesheet" href="/privacy.css?v=13" />
+    <link rel="stylesheet" href="/controls.css?v=11">
+  <script defer src="/menu.js?v=4"></script>
+</head>
   <body id="top" class="privacy-page">
     <div class="ambient-field" aria-hidden="true"></div>
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header">
       <a class="wordmark brand-lockup" href="../" aria-label="v3 breaks home">
-        <span class="brand-mark mark-cycle" aria-hidden="true">
-          <span class="mark-face mark-heart">
-            <span class="mark-slice mark-slice-top">&lt;3</span>
-            <span class="mark-slice mark-slice-mid">&lt;3</span>
-            <span class="mark-slice mark-slice-bottom">&lt;3</span>
-          </span>
-          <span class="mark-face mark-v3">
-            <span class="mark-slice mark-slice-top">v3</span>
-            <span class="mark-slice mark-slice-mid">v3</span>
-            <span class="mark-slice mark-slice-bottom">v3</span>
-          </span>
-        </span>
+        <svg class="brand-mark mark-cycle" viewBox="0 0 36 26" width="36" height="26" aria-hidden="true" focusable="false" fill="currentColor">
+          <path class="mark-angle" d="M17 3.3V8.6L6.9 13.1 17 17.45V22.8L.75 15.4V10.8Z"/>
+          <path class="mark-vee" d="M.25 6.5H5.65L8.95 18.9 12.35 6.5H17.45L11.55 24.7H6.3Z"/>
+          <path class="mark-three" d="M18.5 7.6C19 3.15 22 1 26.6 1 31.7 1 34.6 3.55 34.6 7.25 34.6 9.8 33.25 11.6 31 12.35 33.75 13.05 35.25 15.05 35.25 17.9 35.25 22.5 31.85 25.1 26.65 25.1 21.75 25.1 18.65 22.9 18.05 18.25L23.05 17.6C23.4 19.8 24.5 20.95 26.65 20.95 28.7 20.95 30 19.7 30 17.6 30 15.25 28.3 14.45 25.8 14.45H24.15V10.55H25.85C28.1 10.55 29.45 9.65 29.45 7.7 29.45 5.95 28.4 5 26.6 5 24.8 5 23.65 6.05 23.4 8.15Z"/>
+        </svg>
         <em class="brand-breaks">breaks</em>
       </a>
 
       <nav class="nav" aria-label="Primary navigation">
         <a href="../#listen">Listen</a>
         <a href="../releases/">Releases</a>
+        <a class="cd-nav" href="/cds/">CDs</a>
         <a href="../scolly-osis/">Side Project</a>
         <a href="../#support">Support</a>
-        <a href="../#contact">Collaborate</a>
+        <a href="../#contact">Contact</a>
       </nav>
 
       <a class="header-listen" href="../#listen"
         >Listen <span aria-hidden="true">&#8600;</span></a
       >
+    <details class="mobile-links"><summary>Menu</summary><nav aria-label="More pages">
+        <a href="../#listen">Listen</a>
+        <a href="../releases/">Releases</a>
+        <a class="cd-nav" href="/cds/">CDs</a>
+        <a href="../scolly-osis/">Side Project</a>
+        <a href="../#support">Support</a>
+        <a href="../#contact">Contact</a>
+      <a href="/privacy/">Privacy</a></nav></details>
     </header>
 
     <main id="main" class="privacy-main">
-      <section class="privacy-hero" aria-labelledby="privacy-title">
-        <div class="privacy-kicker">
-          <span>Legal / 01</span>
-          <span>Updated Aug 31, 2026</span>
-        </div>
-        <div class="privacy-hero-copy">
-          <h1 id="privacy-title">Privacy<span>.</span></h1>
-          <p>
-            I only use what I need to run the site and reply to messages.
-          </p>
-        </div>
-      </section>
-
-      <section class="privacy-statement" aria-label="privacy approach">
-        <div class="privacy-statement-inner">
-          <div class="privacy-section-label">
-            <span>01</span><span>approach</span>
+      <div class="policy-heading">
+        <p class="policy-date">v3 breaks / <time datetime="2026-12-19">19 dec 2026</time></p>
+        <h1>privacy <em>policy</em></h1>
+        <p>you can listen without an account. if you write to me, order a cd or check a serial, here’s what happens.</p>
+        <a class="policy-contact" href="/#contact">ask me about your data ↗</a>
+      </div>
+      <section class="policy-list" aria-label="Privacy details">
+        <details open>
+          <summary><span>01</span>who runs this site?</summary>
+          <div>
+            <p>I’m the artist behind v3 breaks, based in Poland. I’m responsible for the information I use to run this site, reply to messages and ship CDs. You can reach me through the <a href="/#contact">contact form</a>.</p>
+            <p>Music, social and support links take you to other sites. Their privacy policies apply when you visit them.</p>
           </div>
-          <blockquote>small site.<br /><em>minimal data.</em></blockquote>
-        </div>
-      </section>
-
-      <section class="privacy-sections" aria-label="Privacy policy">
-        <article class="privacy-row">
-          <div class="privacy-row-label">
-            <span>02</span><span>contact</span>
+        </details>
+        <details>
+          <summary><span>02</span>visits and audio</summary>
+          <div>
+            <p>Cloudflare hosts the site and processes requests, including your IP address, the page or file you ask for and browser information. I use this service to deliver the site and keep it working securely. I may see traffic totals and performance reports.</p>
+            <p>Pressing play requests a short audio file from this site. There’s no embedded streaming account or sign-in. I have a legitimate interest in serving these files, checking performance and preventing abuse.</p>
+            <p>Cloudflare may use security cookies or browser storage to check suspicious traffic. See <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare’s privacy policy</a>.</p>
           </div>
-          <div class="privacy-row-copy">
-            <h2>What you send.</h2>
-            <p>
-              If you use the contact form, I get the name, email, topic and message
-              you send. I only use it to reply.
-            </p>
+        </details>
+        <details>
+          <summary><span>03</span>messages</summary>
+          <div>
+            <p>The form asks for a name, email, topic and message. A nickname is fine. I need these details to receive your request and reply. Resend delivers the message to my email inbox. Cloudflare Turnstile checks browser signals and your IP address to help block spam.</p>
+            <p>My legal basis is a legitimate interest in answering genuine messages and keeping spam out. If you ask about making a booking or another agreement with me, I use the details to take those steps at your request. Sending a message doesn’t subscribe you to emails.</p>
+            <p>Read about <a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Resend</a> and <a href="https://developers.cloudflare.com/turnstile/reference/turnstile-privacy-addendum/" target="_blank" rel="noopener noreferrer">Turnstile</a>.</p>
           </div>
-        </article>
-
-        <article class="privacy-row">
-          <div class="privacy-row-label">
-            <span>03</span><span>services</span>
+        </details>
+        <details>
+          <summary><span>04</span>buying a cd</summary>
+          <div>
+            <p>My site checks the price and availability with Fourthwall. When you continue to checkout, Fourthwall takes your order and handles payment. I don’t receive your full card number.</p>
+            <p>For orders I pack myself, Fourthwall shares order information such as your name, delivery address, contact details and the item you bought. I pass the necessary details to the delivery company. Without a delivery address I can’t ship your CD.</p>
+            <p>I use these details for my legitimate interest in sending orders and resolving delivery problems. I also keep records required by law. Fourthwall is responsible for the information it processes for checkout, payments and its own services. See <a href="https://fourthwall.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Fourthwall’s privacy policy</a>.</p>
           </div>
-          <div class="privacy-row-copy">
-            <h2>Keeping it running.</h2>
-            <p>
-              The site uses outside services for hosting, spam protection and
-              sending messages. They may receive basic technical info needed
-              to make those things work.
-            </p>
+        </details>
+        <details>
+          <summary><span>05</span>checking a serial</summary>
+          <div>
+            <p>Your browser downloads a public list of issued copies and checks the serial on your device. It doesn’t send the number you typed to my server. The list includes code fingerprints, copy numbers and issue dates. It doesn’t include buyer names, addresses or email.</p>
+            <p>The certificate shows that the number is on the list. Keep the card and private slip to yourself. A copied serial can match too.</p>
           </div>
-        </article>
-
-        <article class="privacy-row">
-          <div class="privacy-row-label"><span>04</span><span>usage</span></div>
-          <div class="privacy-row-copy">
-            <h2>No selling.</h2>
-            <p>
-              I do not sell the info you send or use it for targeted ads. Basic
-              traffic and performance data may be collected to see how the site
-              is doing.
-            </p>
+        </details>
+        <details>
+          <summary><span>06</span>storage and transfers</summary>
+          <div>
+            <p>I keep messages while I’m handling your request and any follow-up. I keep order details while delivery, returns or disputes are still open. If I need records to meet a legal duty or deal with a claim, I keep the relevant parts for the required period or until the claim is resolved.</p>
+            <p>The public register stays online while I offer CD verification. Hosting, email and payment providers have their own retention policies for records they control.</p>
+            <p>Providers may process data outside the European Economic Area, including in the US. Depending on the provider, safeguards may include an EU adequacy decision or standard contractual clauses. You can ask me for details or a copy of the applicable safeguards.</p>
           </div>
-        </article>
-
-        <article class="privacy-row">
-          <div class="privacy-row-label"><span>05</span><span>links</span></div>
-          <div class="privacy-row-copy">
-            <h2>Outside links.</h2>
-            <p>
-              Music, social and support links take you to other websites. Their own
-              privacy rules apply there.
-            </p>
+        </details>
+        <details>
+          <summary><span>07</span>your choices</summary>
+          <div>
+            <p><a href="/#contact">Contact me</a> to see, correct, delete or export your data. You can also object to how I use it or ask me to limit that use.</p>
+            <p>You can withdraw consent anytime. For complaints, contact <a href="https://uodo.gov.pl/en/681/2080" target="_blank" rel="noopener noreferrer" aria-label="UODO, Poland’s data protection authority">UODO</a> or your local data protection authority.</p>
           </div>
-        </article>
-
-        <article class="privacy-row privacy-row-last">
-          <div class="privacy-row-label">
-            <span>06</span><span>questions</span>
-          </div>
-          <div class="privacy-row-copy">
-            <h2>Want to ask?</h2>
-            <p>
-              If you want to ask about something you sent through the site, use the
-              contact form and mention privacy.
-            </p>
-            <a class="privacy-contact-link" href="../#contact"
-              >Go to contact <span aria-hidden="true">↗</span></a
-            >
-          </div>
-        </article>
+        </details>
       </section>
     </main>
 

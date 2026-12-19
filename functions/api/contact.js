@@ -19,6 +19,7 @@ const emailLooksValid = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 
 const allowedTopics = new Set([
   "Collaboration",
+  "CD inquiry",
   "Feature",
   "Remix",
   "Label / business",

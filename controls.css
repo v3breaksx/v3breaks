@@ -1,0 +1,90 @@
+
+.mobile-links {display:none}
+@media(max-width:1000px){
+  .site-header {grid-template-columns:1fr auto auto auto;gap:clamp(6px,2.4vw,16px);position:relative;z-index:10}
+  .site-header .mobile-links{display:block;border:0;position:static}
+  .mobile-links summary{list-style:none;display:flex;gap:5px;align-items:center;font:12px Arial,sans-serif;letter-spacing:.03em;text-transform:uppercase;cursor:pointer;padding:0 3px;min-height:44px}
+  .mobile-links summary::-webkit-details-marker{display:none}
+  .mobile-links summary:after{content:'+';font:18px Arial;color:var(--blue)}
+  .mobile-links[open] summary:after{content:'−'}
+  .mobile-links nav{position:absolute;top:calc(100% + 1px);right:0;width:min(290px,100%);background:var(--paper);border:1px solid var(--ink);padding:6px 16px;max-height:70svh;overflow:auto}
+  .mobile-links a{display:flex;align-items:center;min-height:44px;text-decoration:none;border-bottom:1px solid var(--line);font-size:16px}
+  .mobile-links a:last-child{border:0}
+  .mobile-links a:hover,.mobile-links a[aria-current]{color:var(--blue)}
+}
+@media(max-width:405px){
+ .site-header{gap:4px}
+ .site-header .header-listen,.site-header .cd-nav,.site-header summary{font-size:11px;letter-spacing:.02em;gap:3px;padding-inline:1px}
+ .site-header .header-listen span{display:none}
+ .site-header .brand-lockup{width:72px}
+}
+#check .line input{font-size:clamp(16px,1.3vw,19px);font-family:monospace}
+#check form{min-width:0}
+#registry-test{display:block;width:100%;margin-top:8px;font-size:13px}
+#sample-check{min-height:44px;color:var(--blue)}
+#check .notice{font:14px/1.45 Arial,sans-serif}
+#check .sample-options{margin-top:22px;border-top:1px solid var(--line);padding-top:12px}
+#gallery .gallery-bar{flex-wrap:wrap}
+.verify-panel{min-width:0}
+#owner-form{border-top:1px solid var(--line);margin-top:24px;padding-top:20px;display:grid;gap:12px}
+#owner-form h3{margin:0;font:italic 32px Georgia;letter-spacing:-.04em}
+#owner-form label{font-size:14px}
+#owner-form input:not([type=checkbox]){min-width:0;border:1px solid #878586;font-size:16px;padding:12px;background:#ffffff75;border-radius:0;color:var(--ink)}
+#owner-form button{min-height:44px;padding:10px 14px;text-decoration:none}
+#owner-form .opt-in{display:flex;align-items:center;gap:10px}
+.opt-in input{width:20px;height:20px;flex-shrink:0}
+#check #owner-form .sample{border:0;background:none;color:var(--blue);text-decoration:underline;text-shadow:none;box-shadow:none;padding:3px 0;text-align:left}
+#registry-test::file-selector-button{padding:10px;border:1px solid #999;border-radius:0;background:transparent;color:var(--ink);cursor:pointer}
+.sample-options label{display:block}
+#check .line input{width:100%;font-size:16px}
+@media(max-width:1024px){#check .line{flex-wrap:wrap}#check .line input{flex:1 0 100%}#check .line button{margin-left:auto}}
+#check .notice{max-width:45ch}
+
+/* Keep the original text links, thin rules and flat blue actions. */
+:where(main,footer,dialog) :is(button,a,summary){touch-action:manipulation}
+:where(main,footer,dialog) :is(button,a,summary,input,select,textarea):focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+#gallery button:focus-visible,.release-countdown-cta:focus-visible{outline:2px solid white;outline-offset:-4px}
+#gallery .gallery-bar button{min-height:44px;padding-inline:5px}
+#check .line button,#owner-form button{min-height:44px;color:var(--blue)}
+#owner-form button[type=submit]{padding:0;text-align:left;border-block:1px solid var(--line)}
+#check button:is(:hover,:focus-visible),#gallery button:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:4px}
+.stage .switch button{min-width:40px}
+.stage .switch .zoom{min-width:44px}
+.platform-list .platform-link,.platform-list .platform-link:is(:hover,:focus-visible){background-image:none;padding-left:0}
+.platform-list .platform-link:is(:hover,:focus-visible){color:var(--blue);background-color:transparent}
+.social-links .social-link{display:inline-flex;align-items:center;min-height:40px}
+.social-links{row-gap:2px}
+@media(max-width:390px){.stage .switch{gap:9px}.bar .shelf{gap:10px}.shelf button span{display:none}}
+@media(prefers-reduced-motion:reduce){:where(main,footer,dialog) :is(button,a,button *,a *){transition:none!important}}
+
+/* The small star belongs to the CDs link, including its tap target. */
+.site-header .nav .cd-nav:has(.cd-star){
+ display:inline-flex;align-items:center;gap:5px;min-height:44px;
+ white-space:nowrap;
+}
+.cd-star{display:block;width:17px;height:17px;flex:none;fill:var(--blue)}
+@media(prefers-reduced-motion:no-preference){
+ .cd-star{animation:cd-star-turn 20s linear infinite}
+ .cd-nav:is(:hover,:focus-visible) .cd-star{animation-play-state:paused}
+}
+@keyframes cd-star-turn{to{transform:rotate(1turn)}}
+@media(max-width:600px){
+ .cd-star{width:15px;height:15px}
+ .site-header .nav .cd-nav:has(.cd-star){gap:4px}
+}
+
+/* Keep the title tied to the width of the links. */
+.landing-listen{min-height:0;padding-block:clamp(44px,5.5vw,84px) clamp(60px,7vw,114px)}
+.landing-listen .section-main{container-type:inline-size}
+.landing-intro{display:block;margin-bottom:clamp(24px,3vw,44px)}
+.landing-intro h1{font-size:clamp(40px,6.6vw,104px);font-size:min(9.7cqw,124px);line-height:1.04;font-weight:500;letter-spacing:-.073em;margin:0 0 0 -.035em}
+.landing-intro h1 span{white-space:nowrap}
+.landing-intro h1 em{font:italic 1.09em/1 Georgia,'Times New Roman',serif;color:var(--blue);letter-spacing:-.07em}
+@container(max-width:620px){
+ .landing-intro h1{font-size:15.5cqw;line-height:.98}
+ .landing-intro h1 span{display:block}
+}
+@media(max-width:620px){
+ .landing-listen{padding-top:36px;gap:21px}
+ .platform-list .platform-link{min-height:68px}
+}

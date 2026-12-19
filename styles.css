@@ -290,7 +290,7 @@ h2 em {
 .platform-link {
   min-height: 86px;
   display: grid;
-  grid-template-columns: 56px 1fr auto auto;
+  grid-template-columns: 56px minmax(0,1fr) auto;
   gap: 18px;
   align-items: center;
   border-bottom: 1px solid var(--line);
@@ -481,7 +481,7 @@ h2 em {
 /* homepage simplification: animated logo in the top-left, listening links first */
 .wordmark.brand-lockup {
   display: grid;
-  grid-template-rows: 27px 20px;
+  grid-template-rows: 25px 21px;
   align-content: center;
   justify-items: start;
   width: 92px;
@@ -492,20 +492,16 @@ h2 em {
 }
 
 .brand-lockup .brand-mark.mark-cycle {
-  position: relative;
-  grid-row: 1;
-  width: 43px;
-  height: 27px;
-  margin: 0;
-  font-size: 34px;
-  line-height: .79;
-  overflow: visible;
+  grid-row:1;
+  width:35px;
+  height:auto;
+  align-self:end;
 }
 
 .brand-lockup .brand-breaks {
   grid-row: 2;
   display: block;
-  margin: 0 0 0 12px;
+  margin: 0 0 0 9px;
   color: var(--blue);
   font-family: Georgia, "Times New Roman", serif;
   font-size: 24px;
@@ -546,17 +542,13 @@ h2 em {
   .site-header { grid-template-columns: 1fr auto; }
   .nav { display: none; }
   .wordmark.brand-lockup {
-    grid-template-rows: 24px 18px;
+    grid-template-rows: 22px 19px;
     width: 82px;
     height: 46px;
   }
-  .brand-lockup .brand-mark.mark-cycle {
-    width: 38px;
-    height: 24px;
-    font-size: 30px;
-  }
+  .brand-lockup .brand-mark.mark-cycle {width:31px}
   .brand-lockup .brand-breaks {
-    margin-left: 10px;
+    margin-left: 8px;
     font-size: 21px;
   }
   .landing-listen { min-height: auto; }
@@ -590,7 +582,6 @@ h2 em {
   .hero-meta { font-size: 9px; }
   .hero-meta span:last-child { display: none; }
   .hero h1 { font-size: clamp(94px, 30vw, 150px); line-height: .74; }
-  .mark-cycle { width: .95em; height: .82em; font-size: .72em; }
   .hero h1 em { margin-left: .12em; }
   .breaks-word { font-size: .92em; margin-top: -.015em; }
   .hero-footer { grid-template-columns: 1fr; gap: 24px; }
@@ -688,122 +679,23 @@ main,
   }
 }
 
-/* Heart-to-v3 identity loop. The accessible h1 stays "v3 breaks".
-   The swap is intentionally hard and fast: three horizontal slices shear by a
-   few pixels, the glyph switches at the cut, then everything locks back in. */
-.mark-cycle {
-  position: relative;
-  display: block !important;
-  width: 1.10em;
-  height: .94em;
-  margin-left: .015em;
-  font-size: .82em;
-  line-height: .82;
-  overflow: visible;
-  isolation: isolate;
+/* Keep the 3 on one baseline. Only the leading glyph switches. */
+.brand-mark.mark-cycle{display:block;color:var(--ink);overflow:visible}
+.mark-vee{opacity:0}
+.mark-angle,.mark-vee{transform-origin:9px 14px}
+@media (prefers-reduced-motion:no-preference) {
+ .mark-angle{animation:mark-angle 6.2s linear infinite}
+ .mark-vee{animation:mark-vee 6.2s linear infinite}
 }
-
-.mark-face {
-  position: absolute;
-  inset: 0;
-  display: block !important;
-  color: var(--ink);
-  font-family: Arial, Helvetica, sans-serif;
-  font-style: normal;
-  font-weight: 800;
-  letter-spacing: -.11em;
-  white-space: nowrap;
-  transform-origin: left center;
+@keyframes mark-angle{
+ 0%,34.9%,93.1%,100%{opacity:1;transform:none}
+ 35.75%,92.25%{opacity:1;transform:translateX(-.65px) skewY(-5deg)}
+ 36%,92%{opacity:0;transform:translateX(-.65px) skewY(-5deg)}
 }
-
-/* <3 is optically wider than v3 in Arial. This keeps both states inside the
-   same footprint so the lockup never jumps when the mark changes. */
-.mark-heart { transform: scaleX(.82); }
-.mark-v3 { transform: scaleX(.96); }
-
-.mark-slice {
-  position: absolute;
-  left: 0;
-  top: 0;
-  display: block !important;
-  width: max-content;
-  backface-visibility: hidden;
-  transform: translate3d(0, 0, 0);
-  will-change: transform, opacity;
-}
-
-.mark-slice-top { clip-path: inset(-10% -14% 64% -14%); }
-.mark-slice-mid { clip-path: inset(29% -14% 30% -14%); }
-.mark-slice-bottom { clip-path: inset(63% -14% -10% -14%); }
-
-.mark-heart .mark-slice-top { --cut-x: .038em; }
-.mark-heart .mark-slice-mid { --cut-x: -.048em; }
-.mark-heart .mark-slice-bottom { --cut-x: .025em; }
-.mark-v3 .mark-slice-top { --cut-x: -.032em; --enter-x: .032em; }
-.mark-v3 .mark-slice-mid { --cut-x: .044em; --enter-x: -.044em; }
-.mark-v3 .mark-slice-bottom { --cut-x: -.022em; --enter-x: .022em; }
-
-.mark-heart .mark-slice {
-  animation: heart-cut 6.2s linear infinite;
-}
-
-.mark-v3 .mark-slice {
-  animation: v3-cut 6.2s linear infinite;
-}
-
-/* No bounce, rotation, scale-pop or decorative crack. The visible fracture
-   lasts ~110ms, then the replacement mark settles in ~90ms. */
-@keyframes heart-cut {
-  0%, 35.1% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-  36.0% {
-    opacity: 1;
-    transform: translate3d(var(--cut-x), 0, 0);
-  }
-  36.15%, 91.9% {
-    opacity: 0;
-    transform: translate3d(var(--cut-x), 0, 0);
-  }
-  92.05% {
-    opacity: 1;
-    transform: translate3d(var(--cut-x), 0, 0);
-  }
-  93.2%, 100% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-@keyframes v3-cut {
-  0%, 35.95% {
-    opacity: 0;
-    transform: translate3d(var(--enter-x), 0, 0);
-  }
-  36.1% {
-    opacity: 1;
-    transform: translate3d(var(--enter-x), 0, 0);
-  }
-  37.35%, 90.9% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-  91.85% {
-    opacity: 1;
-    transform: translate3d(var(--cut-x), 0, 0);
-  }
-  92.0%, 100% {
-    opacity: 0;
-    transform: translate3d(var(--cut-x), 0, 0);
-  }
-}
-
-.breaks-word {
-  /* Keep the blue word visually connected to the mark without letting the
-     two glyph boxes collide at large sizes. */
-  margin-top: .035em;
-  will-change: auto;
+@keyframes mark-vee{
+ 0%,35.75%,92.25%,100%{opacity:0;transform:translateX(-.4px) skewY(4deg)}
+ 36%,92%{opacity:1;transform:translateX(-.4px) skewY(4deg)}
+ 37.2%,90.95%{opacity:1;transform:none}
 }
 
 #listen {
@@ -991,7 +883,6 @@ main,
 .form-status.is-error { color: var(--ink); }
 
 @media (max-width: 620px) {
-  .mark-cycle { height: .90em; }
   .email-row { margin-top: 30px; align-items: flex-start; }
   .copy-email { width: max-content; }
   .ambient-field { inset: -28vmax; }
@@ -1006,14 +897,6 @@ main,
   max-width: 100%;
 }
 
-.mark-cycle {
-  width: .92em;
-  height: .80em;
-  margin-left: .01em;
-  margin-bottom: -.05em;
-  font-size: .70em;
-  line-height: .78;
-}
 
 .breaks-word {
   margin-top: -.02em;
@@ -1295,4 +1178,15 @@ main,
     align-items: start;
   }
   .release-portal-cta { width: max-content; }
+}
+
+/* Keep the CD shelf reachable when the full navigation collapses. */
+.nav a[aria-current="page"] { color: var(--blue); }
+@media (max-width: 1000px) {
+  .site-header { grid-template-columns: 1fr auto auto; column-gap: clamp(14px, 5vw, 36px); }
+  .site-header .nav { display: flex; }
+  .site-header .nav a:not(.cd-nav) { display: none; }
+  .site-header .cd-nav { display: grid; min-height: 44px; min-width: 44px; place-items: center; color: var(--ink); }
+  .site-header .cd-nav[aria-current] { color: var(--blue); }
+  .site-header .header-listen { gap: 7px; min-height: 44px; }
 }
