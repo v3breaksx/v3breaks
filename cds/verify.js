@@ -44,7 +44,8 @@ saveCopy.onclick = () => {
   window.print();
 };
 window.addEventListener('afterprint',()=>document.body.classList.remove('print-copy'));
-const clear = () => { ++revision; saveCopy.hidden=true;output.dataset.issued='no'; output.replaceChildren(); };
+const notifyCopy = detail=>document.dispatchEvent(new CustomEvent("verified-copy",{detail}));
+const clear = () => { notifyCopy(null); ++revision; saveCopy.hidden=true;output.dataset.issued='no'; output.replaceChildren(); };
 field.oninput = clear;
 function result(lines) {
   saveCopy.hidden = lines.length !== 4;
@@ -58,6 +59,7 @@ function result(lines) {
   });
 }
 async function lookup() {
+  notifyCopy(null);
   const op = ++revision;
   const code = normalize(field.value);
   if (!code) { result(['Check the format','Use V3 and four groups of four characters.']); return; }
@@ -79,6 +81,7 @@ async function lookup() {
       result(list.copies.length ? ['No match','Check the serial. If it looks right, contact me.'] : ['No copies issued yet','Try again after the first copies ship.']);
       return;
     }
+    notifyCopy(match);
     result(['v3 breaks / certificate of issue',title+' - first edition',
       'Copy '+String(match.number).padStart(2,'0')+' of 10',
       'Issued '+new Date(match.date+'T00:00:00Z').toLocaleDateString('en-GB',{timeZone:'UTC',day:'numeric',month:'long',year:'numeric'})]);

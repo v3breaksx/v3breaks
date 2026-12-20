@@ -32,9 +32,9 @@
   }
 
   const platformGrid = $("#platform-grid");
-  const releaseCampaign = config.releaseCampaign || null;
-  const releaseDate = releaseCampaign?.releaseDate ? new Date(releaseCampaign.releaseDate) : null;
-  const releaseDateIsValid = Boolean(releaseDate && !Number.isNaN(releaseDate.getTime()));
+  let releaseCampaign = config.releaseCampaign || null;
+  let releaseDate = releaseCampaign?.releaseDate ? new Date(releaseCampaign.releaseDate) : null;
+  let releaseDateIsValid = Boolean(releaseDate && !Number.isNaN(releaseDate.getTime()));
 
   const makePlatformRow = (item, index) => {
     const link = document.createElement("a");
@@ -54,7 +54,7 @@
     const listen = String(releaseCampaign?.listenUrl || "").trim();
     const preSave = String(releaseCampaign?.preSaveUrl || "").trim();
     const live = String(releaseCampaign?.liveUrl || "").trim();
-    return released ? (listen || preSave || live) : (preSave || listen || live);
+    return released ? (listen || preSave || live) : preSave;
   };
 
   // The release banner and artist links have separate destinations.
@@ -94,6 +94,9 @@
     const destination = campaignCtaUrl(released);
 
     countdownSection.hidden = false;
+    countdownSection.setAttribute("aria-label",releaseCampaign.title);
+    if(countdownClock) countdownClock.setAttribute("aria-label", "Time until " + releaseCampaign.title);
+    if(countdownCta) countdownCta.hidden=!destination;
     countdownSection.classList.toggle("is-live", released);
     if (releaseCampaignTitle) releaseCampaignTitle.textContent = releaseCampaign.title || "new music";
 
@@ -109,18 +112,18 @@
 
     if (released) {
       if (releaseStateLabel) releaseStateLabel.textContent = "OUT NOW";
-      if (releaseDateLabel) releaseDateLabel.textContent = "NEW SINGLE";
-      if (countdownCtaLabel) countdownCtaLabel.textContent = "LISTEN NOW";
+      if (releaseDateLabel) releaseDateLabel.textContent = "NEW " + (releaseCampaign.kind || "single").toUpperCase();
+      if (countdownCtaLabel) countdownCtaLabel.textContent = destination.includes("open.spotify.com/artist/") ? "SPOTIFY" : "LISTEN NOW";
       if (countdownClock) countdownClock.hidden = true;
     } else {
-      if (releaseStateLabel) releaseStateLabel.textContent = "UP NEXT";
+      if (releaseStateLabel) releaseStateLabel.textContent = "NEW " + (releaseCampaign.kind || "single").toUpperCase();
       if (releaseDateLabel) {
-        releaseDateLabel.textContent = releaseDate.toLocaleDateString(undefined, { month: "short", day: "numeric" }).toUpperCase();
+        releaseDateLabel.textContent = releaseDate.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }).toUpperCase();
       }
       if (countdownCtaLabel) countdownCtaLabel.textContent = "PRE-SAVE";
       if (countdownClock) countdownClock.hidden = false;
 
-      const totalSeconds = Math.max(0, Math.floor(remaining / 1000));
+      const totalSeconds = Math.max(0, Math.ceil(remaining / 1000));
       const days = Math.floor(totalSeconds / 86400);
       const hours = Math.floor((totalSeconds % 86400) / 3600);
       const minutes = Math.floor((totalSeconds % 3600) / 60);
@@ -148,7 +151,52 @@
       }
     };
     syncClock();
-    window.addEventListener("pageshow", syncClock);
+function validate(input){
+  if(!Array.isArray(input)||input.length>50)throw Error('choose a release schedule with up to 50 entries.');
+  const validDate=d=>/^20\d\d-\d\d-\d\d$/.test(d)&&Number.isFinite(Date.parse(d))&&new Date(d).toISOString().slice(0,10)===d;
+  const link=s=>{
+    if(!s)return '';
+    const url=new URL(s);
+    if(url.protocol!=='https:'||url.username||url.password||url.href.length>1000)throw Error('use public https links.');
+    return url.href;
+  };
+  const rows=input.map(({title,kind,announce,date,preSaveUrl,listenUrl})=>{
+    if(typeof title!=='string'||!title.trim()||title.length>80||!['single','ep','album'].includes(kind))throw Error('check the title and release type.');
+    if(!validDate(announce)||!validDate(date)||announce>date)throw Error('announce on or before release day.');
+    if(!listenUrl)throw Error('add a listening link. a public hyperfollow link works too.');
+    return {title:title.trim(),kind,announce,date,preSaveUrl:link(preSaveUrl),listenUrl:link(listenUrl)};
+  }).sort((a,b)=>a.announce.localeCompare(b.announce));
+  if(rows.some((r,i)=>i&&r.announce<=rows[i-1].date))throw Error('leave each release at least its own day before the next announcement.');
+  return rows;
+}
+function campaign(rows,now){
+  const active=rows.filter(r=>new Date(r.announce+'T00:00:00').getTime()<=now).at(-1);
+  return active?{...active,releaseDate:active.date+'T00:00:00'}:null;
+}
+
+    let rows=[],wake;
+    function applySchedule(){
+      clearTimeout(wake);
+      const now=Date.now();
+      releaseCampaign=campaign(rows,now)||config.releaseCampaign;
+      releaseDate=new Date(releaseCampaign.releaseDate);
+      releaseDateIsValid=Number.isFinite(releaseDate.getTime());
+      syncClock();
+      const next=rows.map(r=>new Date(r.announce+'T00:00:00').getTime()).find(d=>d>now);
+      if(next)wake=setTimeout(applySchedule,Math.min(next-now+20,86400000));
+    }
+    async function readSchedule(){
+      try {
+        const response=await fetch('/music.json',{cache:'no-store',credentials:'omit'});
+        if(!response.ok)return;
+        rows=validate(await response.json());
+        applySchedule();
+      }catch{ /* Keep the last working banner. */ }
+    }
+    readSchedule();
+    window.addEventListener("pageshow", event=>{if(event.persisted){applySchedule();readSchedule();}});
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)applySchedule()});
+    window.addEventListener('pagehide',()=>clearTimeout(wake));
     window.addEventListener("pagehide", stopClock);
   } else if (countdownSection) {
     countdownSection.hidden = true;

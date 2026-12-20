@@ -16,17 +16,12 @@ window.v3Config = {
   // Current release campaign. The release date remains here so the same
   // component can automatically switch between pre-save and out-now states.
   releaseCampaign: {
-    title: "wish.",
-    releaseDate: "2026-08-28T00:00:00",
-
-    // DistroKid HyperFollow is the main multi-platform release destination.
-    // Keep this for the large PRE-SAVE / LISTEN NOW campaign button.
-    preSaveUrl: "https://distrokid.com/hyperfollow/v3breaks/wish",
-    listenUrl: "https://open.spotify.com/track/0bzwdRqxeVFb3T3EZVAPgf?si=dd1309e04d804331",
-
-    // Backup track destination for the banner.
-    liveUrl: "https://open.spotify.com/track/0bzwdRqxeVFb3T3EZVAPgf?si=dd1309e04d804331",
-  },
+    "title": "Sentiment d’irréalité",
+    "kind": "album",
+    "releaseDate": "2027-01-22T00:00:00",
+    "preSaveUrl": "",
+    "listenUrl": "https://open.spotify.com/artist/6aldeROmb108VI4Jcl51Ct"
+},
 
   platforms: [
     {

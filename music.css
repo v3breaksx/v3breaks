@@ -1,0 +1,8 @@
+#release-countdown .release-countdown-title{line-height:1.04;overflow-wrap:anywhere;min-width:0}
+#release-countdown-cta[hidden]{display:none!important}
+#release-countdown .release-countdown-copy{min-width:0}
+
+#release-countdown:not(.is-live) .release-countdown-inner:has(.release-countdown-cta[hidden]){grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,70px);padding-block:36px}
+#release-countdown:not(.is-live) .release-countdown-title{font-size:clamp(38px,4.6vw,80px);letter-spacing:-.055em;text-wrap:balance}
+#release-countdown .release-countdown-clock strong{font-variant-numeric:tabular-nums}
+@media(max-width:900px){#release-countdown:not(.is-live) .release-countdown-inner:has(.release-countdown-cta[hidden]){grid-template-columns:100%;padding-block:28px}#release-countdown .release-countdown-clock{width:100%;min-width:0}#release-countdown .release-countdown-clock strong{font-size:clamp(24px,7vw,44px)}}

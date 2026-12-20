@@ -19,11 +19,14 @@
   <meta property="og:image" content="https://v3breaks.com/assets/sentiment-front.webp">
   <meta property="og:image:alt" content="Sentiment d’irréalité cover">
   <meta name="twitter:card" content="summary_large_image">
-  <script defer src="./verify.js?v=10"></script>
+  <script defer src="./verify.js?v=14"></script>
   <link rel="stylesheet" href="/controls.css?v=11">
   <script defer src="/menu.js?v=4"></script>
 <link rel="stylesheet" href="/edition.css?v=13">
   <script defer src="/extras.js?v=12"></script>
+  <link rel="stylesheet" href="/cds/collection.css?v=15">
+  <script defer src="/cds/collection.js?v=14"></script>
+  <script defer src="/cds/claim.js?v=14"></script>
 </head>
 <body id="top">
 
@@ -109,7 +112,8 @@
       </div>
       <div class="order" id="cd-purchase">
         <span id="status" class="micro" role="status">Coming soon</span>
-        <button type="button" class="cta" id="buy-cd" aria-haspopup="dialog" aria-controls="order-dialog" hidden>Buy CD <span aria-hidden="true">→</span></button>
+        <p id="eu-delivery" class="eu-only"><span aria-hidden="true">!</span> shipping within the EU only for now.</p>
+        <button type="button" class="cta" aria-describedby="eu-delivery" id="buy-cd" aria-haspopup="dialog" aria-controls="order-dialog" hidden>Buy CD <span aria-hidden="true">→</span></button>
         <button type="button" id="retry-shop" hidden>Try again</button>
         <a class="cta" id="action" href="/?topic=cd#contact"><span id="action-title">Ask about this CD</span> <span aria-hidden="true">↗</span></a>
         <!-- SHOP_TEST -->
@@ -161,6 +165,7 @@
     </div>
   </section>
   <noscript><p>Enable JavaScript to switch albums or enlarge the artwork. <a href="https://v3breaks.bandcamp.com/album/1691-kml">Listen to 1691.kml</a></p></noscript>
+  <details id="collection"><summary>the ten copies</summary><p>first edition / sentiment d’irréalité</p><ol id="ten"></ol><p id="records" role="status">loading…</p></details>
   <section id="check" aria-labelledby="heading">
     <div><h2 id="heading">Verify your CD<span>.</span></h2>
       <p>enter the serial on your card to see your certificate. keep the code to yourself.</p>
@@ -173,12 +178,21 @@
       <p class="notice">this checks the number only. a copied number will also match.</p>
     </form>
       <!-- LOCAL_CLAIM -->
+      <form hidden id="owner-claim" autocomplete="off">
+        <h3>add your nickname</h3>
+        <p>optional. you can claim once. for edits or removal, <a href="/#contact">contact me</a>.</p>
+        <label>nickname<input required id="handle" maxlength="24" autocomplete="off"></label>
+        <label>private code from your slip<input required id="claim-key" type="password" maxlength="32" autocomplete="off"></label>
+        <label><input id="permission" required type="checkbox"> i agree to show my nickname next to this copy in the public collection.</label>
+        <button id="publish-name" type="submit">publish nickname ↗</button>
+      </form>
+      <p role="status" id="claim-message"></p>
     </div>
   </section>
 <div class="strip"><span>v3 breaks / CDs</span><a href="/privacy/">Privacy</a><a href="#top">Back to top ↑</a></div>
 <div class="shop-legal"><a href="https://fourthwall.com/legal/merchandise-terms-of-service" target="_blank" rel="noopener noreferrer">Fourthwall terms</a><a href="https://fourthwall.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Fourthwall privacy</a></div>
 </main>
-<dialog id="order-dialog" aria-labelledby="order-heading" aria-describedby="order-note">
+<dialog id="order-dialog" aria-labelledby="order-heading" aria-describedby="eu-review order-note">
   <div class="order-inner">
     <div class="order-top micro"><span id="order-label">v3 breaks / CDs</span><button type="button" id="order-close" autofocus>Close ×</button></div>
     <h2 id="order-heading">Your <em>order</em></h2>
@@ -191,6 +205,7 @@
     </div>
     <div class="order-row"><span>Subtotal</span><span id="order-price"></span></div>
     
+    <p id="eu-review" class="eu-only"><span aria-hidden="true">!</span> shipping within the EU only for now.</p>
     <p id="order-note">you’ll see shipping and any tax on fourthwall before you pay.</p>
     <p id="order-event" role="status" aria-live="polite"></p>
     <button class="cta" id="continue-shop" type="button">Continue to Fourthwall <span aria-hidden="true">↗</span></button>

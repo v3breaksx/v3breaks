@@ -1,0 +1,21 @@
+#collection{margin:clamp(36px,6vw,90px) 0;padding-top:24px;border-top:1px solid var(--ink)}
+#collection summary{display:flex;align-items:center;justify-content:space-between;font:400 clamp(24px,3vw,48px)/1.2 Arial,sans-serif;letter-spacing:-.055em;cursor:pointer;list-style:none}
+#collection summary::-webkit-details-marker{display:none}
+#collection summary::after{content:'+';color:var(--blue);font:22px monospace}
+#collection[open] summary::after{content:'−'}
+#collection ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:15px;margin-top:24px}
+#collection li{display:grid;gap:12px;border-top:1px solid #2224;padding:16px 0;font:13px monospace;overflow-wrap:anywhere}
+#collection i{font:italic 38px Georgia;color:var(--blue)}
+#collection li.pending i{color:#736f68}
+#collection p{font:16px/1.5 Arial;margin-top:16px}
+@media(max-width:740px){#collection ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{#collection{display:none}}
+#owner-claim{border-top:1px solid #2224;margin-top:24px;padding-top:24px}
+#owner-claim label{display:block;margin:18px 0;font-size:16px}
+#owner-claim input:not([type=checkbox]){display:block;background:transparent;border:0;border-bottom:1px solid;width:100%;padding:10px 0;font:18px monospace}
+#owner-claim button{color:var(--blue);min-height:44px;font-size:18px}
+#owner-claim[hidden]{display:none}
+@media print{#owner-claim,#claim-message{display:none!important}}
+
+#cd-purchase .eu-only,#order-dialog .eu-only{display:flex;align-items:center;gap:8px;font:14px/1.45 Arial,sans-serif;letter-spacing:-.01em;color:inherit;margin:12px 0 16px}
+.eu-only span{display:inline-grid;place-items:center;flex:none;border:1px solid currentColor;color:var(--blue,#3236ff);border-radius:50%;width:17px;height:17px;font:500 12px/1 Arial}
