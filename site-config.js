@@ -19,8 +19,8 @@ window.v3Config = {
     "title": "Sentiment d’irréalité",
     "kind": "album",
     "releaseDate": "2027-01-22T00:00:00",
-    "preSaveUrl": "",
-    "listenUrl": "https://open.spotify.com/artist/6aldeROmb108VI4Jcl51Ct"
+    "preSaveUrl": "https://distrokid.com/hyperfollow/v3breaks/sentiment-dirralit?ref=release",
+    "listenUrl": "https://distrokid.com/hyperfollow/v3breaks/sentiment-dirralit?ref=release"
 },
 
   platforms: [
